@@ -184,7 +184,7 @@ async function newPage(b, opts = {}) {
   await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(400);
   const subiendo = await p.$eval('#assistant-result', b => b.classList.contains('is-min'));
   check('Respuesta de la IA se achica sola al bajar y al subir', bajando && subiendo, JSON.stringify({ bajando, subiendo }));
-  const firstX = await p.evaluate(() => { const t = document.querySelector('#top3'); t.style.scrollBehavior = 'auto'; t.scrollLeft = 0; return Math.round(t.firstElementChild.getBoundingClientRect().left); });
+  const firstX = await p.evaluate(() => { const t = document.querySelector('#espacio .interior-gallery'); t.style.scrollBehavior = 'auto'; t.scrollLeft = 0; return Math.round(t.firstElementChild.getBoundingClientRect().left); });
   check('Primera tarjeta del carrusel separada del borde', firstX >= 12, String(firstX));
   const maps = await p.$$eval('a.maplink', as => as.map(a => a.href.includes('google.com/maps') && getComputedStyle(a).textDecorationStyle));
   check('Dirección con link a Google Maps en todos los equipos (3 lugares, subrayado de puntitos)', maps.length === 3 && maps.every(x => x === 'dotted'), JSON.stringify(maps));
@@ -269,15 +269,17 @@ async function newPage(b, opts = {}) {
     check('Fotos reales servidas por el Worker', r.status === 200 && r.headers.get('content-type') === 'image/webp' && (await r.arrayBuffer()).byteLength > 5000);
     const q = await newPage(b, { w: 1280 });
     await q.goto(base + '/'); await q.waitForTimeout(300);
-    const hero = await q.evaluate(() => { const i = document.querySelector('.hero-bg img'); return { src: i && i.getAttribute('src'), ok: !!i && i.complete && i.naturalWidth > 0, video: !!document.querySelector('.hero-bg video'), h1: document.querySelector('.hero h1').textContent }; });
-    check('Portada de Tyta (foto de la esquina, sin video de Aquiles)', hero.src === '/fotos/portada.webp' && hero.ok && !hero.video && hero.h1 === 'Pastelería europeaen una esquina tranquila.', JSON.stringify(hero));
+    const hero = await q.evaluate(() => { const i = document.querySelector('.hero-bg img'), v = null; return { src: i && i.getAttribute('src'), ok: !!i && i.complete && i.naturalWidth > 0, h1: document.querySelector('.hero h1').textContent }; });
+    r = await fetch(base + '/fotos/portada.mp4', { headers: { range: 'bytes=0-1023' } });
+    check('Video de la portada servido por partes (206)', r.status === 206 && r.headers.get('content-type') === 'video/mp4', String(r.status));
+    check('Portada de Tyta (video hecho con sus fotos)', hero.src === '/fotos/portada-poster.webp' && hero.ok && /<video class="hero-vid"[^>]*><source src="\/fotos\/portada\.mp4"/.test(await (await fetch(base + '/')).text()) && hero.h1 === 'Torta vasca, caféy mesas al sol.', JSON.stringify(hero));
     const nav = await q.evaluate(() => ({ logo: document.querySelector('.nav .logo').textContent.trim(), fotos: [...document.querySelectorAll('#espacio img')].map(i => i.complete && i.naturalWidth > 0) }));
     check('Barra con "Tyta Patisserie" y 4 fotos del local', nav.logo === 'Tyta Patisserie' && nav.fotos.length === 4 && nav.fotos.every(Boolean), JSON.stringify(nav));
     const tops = await q.evaluate(() => [...document.querySelectorAll('#top3 img')].map(i => i.complete && i.naturalWidth > 0));
-    check('Destacados con su foto', tops.length >= 3 && tops.every(Boolean), JSON.stringify(tops));
+    check('Carta sin fotos que no corresponden (destacados vacíos)', tops.length === 0, JSON.stringify(tops));
     await q.$eval('#tarjeta', e => e.scrollIntoView()); await q.waitForTimeout(500);
-    const club = await q.evaluate(() => ({ stamps: document.querySelectorAll('#pass-stamps span').length, on: document.querySelectorAll('#pass-stamps span.on').length, btn: document.querySelector('#club-btn').href, preview: !!document.querySelector('#preview-bar'), bars: document.querySelectorAll('#pass-barcode rect').length, steps: [...document.querySelectorAll('.club-steps li strong')].map(x => x.textContent) }));
-    check('Tarjeta Tyta: 10 sellos (7 marcados) y botón a Tábora', club.stamps === 10 && club.on === 7 && /^https:\/\/tabora\.ar/.test(club.btn) && !club.preview && club.bars > 20 && club.steps.length === 3, JSON.stringify(club));
+    const club = await q.evaluate(() => ({ stamps: document.querySelectorAll('#pass-stamps span').length, on: document.querySelectorAll('#pass-stamps span.on').length, btn: document.querySelector('#club-btn').getAttribute('href'), soon: document.querySelector('#club-btn').textContent.trim(), kick: !!document.querySelector('#tarjeta .kick'), note: /Así se ve en el celular/.test(document.querySelector('#tarjeta').textContent), addr: [...document.querySelectorAll('.maplink, #espacio .cap small')].map(x => x.textContent).join(' | '), preview: !!document.querySelector('#preview-bar'), bars: document.querySelectorAll('#pass-barcode rect').length, steps: [...document.querySelectorAll('.club-steps li strong')].map(x => x.textContent) }));
+    check('Tarjeta Tyta: 10 sellos (7 marcados), sin pasos ni textos de más, botón al hub de Tyta (muy pronto) y dirección sin 2451', club.stamps === 10 && club.on === 7 && club.btn === null && /Sacá tu tarjeta/.test(club.soon) && /muy pronto/.test(club.soon) && !club.kick && !club.note && !/2451/.test(club.addr) && !club.preview && club.bars > 20 && club.steps.length === 0, JSON.stringify(club));
     await q.screenshot({ path: out + '/qa-tarjeta.png', clip: await (await q.$('#tarjeta')).boundingBox() });
     {
       const cm = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference' });
