@@ -1,0 +1,39 @@
+# Verifica cada cambio. La publicación la hace Cloudflare (Workers Builds) con wrangler.jsonc al llegar a main.
+# Si esto queda en rojo, revisar antes de que llegue a main.
+name: Verificar sitio
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build (valida carta y JavaScript)
+        run: node scripts/build-worker.mjs && node --check dist/worker.js
+      - name: dist/worker.js está al día con el código
+        run: git diff --exit-code dist/worker.js || (echo "Correr node scripts/build-worker.mjs y commitear dist/worker.js" && exit 1)
+      - name: Configuración de Cloudflare válida (dry-run, no publica)
+        run: npx --yes wrangler@4 deploy --dry-run --outdir /tmp/wrangler-out
+      - name: Instalar navegador
+        run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - name: QA completo (carta, pedido y mobile)
+        shell: bash
+        run: |
+          node tests/serve.mjs "$PWD/dist/worker.js" 8788 &
+          sleep 2
+          node tests/qa.cjs http://localhost:8788 /tmp | tee qa.txt
+          if grep -q "^FAIL" qa.txt; then exit 1; fi
+
+      - name: Guardar capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: /tmp/tyta-*.png
+          if-no-files-found: ignore

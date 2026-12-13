@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tyta Patisserie · Pavlovas, macarons y cafetería en Núñez</title>
+<meta name="description" content="Tyta Patisserie by Su Fernández. Pavlovas, macarons y Cajas de Felicidad en Núñez, CABA. Armá tu pedido y retiralo en el local.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5f7563">
+<meta property="og:title" content="Tyta Patisserie">
+<meta property="og:description" content="Pavlovas, macarons y Cajas de Felicidad en Núñez. Armá tu pedido y retiralo en el local.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Josefin+Sans:wght@300;400;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235f7563'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23f6e7ee'%3ET%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --sage:#5f7563; --sage-d:#3f5243; --sage-dd:#2c3a2f; --sage-l:#e6ece6;
+  --pink:#e9b4cf; --pink-d:#b5537f; --pink-l:#fbeef4;
+  --cream:#fbf7f2; --ink:#26302a; --ink2:#55605a; --line:#e3ddd5;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Josefin Sans',system-ui,sans-serif; --hand:'Caveat',cursive;
+  --r:22px; --shadow:0 18px 40px -22px rgba(44,58,47,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;font-weight:400}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink-d);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Aviso de vista previa */
+.preview{background:var(--sage-dd);color:#f3efe9;font-size:13px;letter-spacing:.04em;text-align:center;padding:8px 16px}
+.preview b{color:var(--pink);font-weight:600}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(251,247,242,.9);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-family:var(--serif);font-size:26px;letter-spacing:.14em;text-decoration:none;color:var(--sage-dd);font-weight:600}
+.brand small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.32em;color:var(--ink2);margin-top:-6px;font-weight:400}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.nav ul a:hover{color:var(--sage-dd)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:15px 26px;font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s;min-height:48px}
+.btn:active{transform:scale(.98)}
+.btn-dark{background:var(--sage-dd);color:#fff}
+.btn-dark:hover{background:var(--sage-d)}
+.btn-pink{background:var(--pink);color:var(--sage-dd)}
+.btn-pink:hover{box-shadow:0 10px 24px -12px var(--pink-d)}
+.btn-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn-sm{padding:10px 18px;min-height:40px;font-size:12px}
+@media (max-width:760px){.nav ul{display:none}}
+
+/* Hero */
+.hero{position:relative;background:var(--sage);color:#fff;overflow:hidden}
+.hero .ghost{position:absolute;inset:auto 0 -6vw 0;font-family:var(--sans);font-weight:300;font-size:min(34vw,420px);line-height:.8;letter-spacing:.05em;white-space:nowrap;color:rgba(255,255,255,.07);user-select:none;pointer-events:none;animation:drift 40s linear infinite}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:72px 0 88px}
+.kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;opacity:.85}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(54px,8.4vw,112px);line-height:.92;margin:16px 0 8px;letter-spacing:.01em}
+.hero h1 em{font-style:italic;color:var(--pink)}
+.hero .by{font-size:13px;letter-spacing:.42em;text-transform:uppercase;opacity:.9}
+.hero .hand{font-family:var(--hand);font-size:30px;color:var(--pink);margin:18px 0 26px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn-dark{background:#fff;color:var(--sage-dd)}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:14px;letter-spacing:.06em;background:rgba(0,0,0,.14);padding:9px 16px;border-radius:999px}
+.status i{width:9px;height:9px;border-radius:50%;background:#b7e4b9;box-shadow:0 0 0 4px rgba(183,228,185,.25)}
+.status.closed i{background:#f3b8b8;box-shadow:0 0 0 4px rgba(243,184,184,.25)}
+.hero-art{position:relative;aspect-ratio:4/5;max-width:420px;justify-self:end;width:100%}
+.hero-art .plate{position:absolute;inset:0;border-radius:200px 200px 28px 28px;background:linear-gradient(160deg,var(--pink-l),#f3dce7);box-shadow:var(--shadow);overflow:hidden}
+.hero-art svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-art .tag{position:absolute;left:-18px;bottom:34px;background:#fff;color:var(--sage-dd);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);font-size:13px;letter-spacing:.06em;max-width:220px}
+.hero-art .tag b{display:block;font-family:var(--serif);font-size:20px;letter-spacing:0;font-weight:600}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;padding:52px 0 64px}.hero-art{justify-self:center;max-width:320px}.hero-art .tag{left:8px}}
+
+/* Secciones */
+section{scroll-margin-top:70px}
+.sec{padding:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.sec-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(38px,5vw,58px);line-height:1;margin:10px 0 0;color:var(--sage-dd)}
+.sec-head p{max-width:420px;color:var(--ink2);margin:0}
+.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--pink-d);font-weight:600}
+
+/* Especialidades */
+.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card .art{aspect-ratio:5/4;position:relative;overflow:hidden}
+.card .art svg{width:100%;height:100%;display:block}
+.card .body{padding:22px 24px 26px}
+.card h3{font-family:var(--serif);font-weight:600;font-size:30px;margin:0 0 6px;color:var(--sage-dd)}
+.card p{margin:0 0 16px;color:var(--ink2);font-size:16px}
+.card .more{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--sage-d);text-decoration:none;border-bottom:1.5px solid var(--pink);padding-bottom:3px}
+@media (max-width:860px){.spec{grid-template-columns:1fr}.card .art{aspect-ratio:16/10}}
+
+/* Cinta */
+.marq{background:var(--pink);color:var(--sage-dd);overflow:hidden;white-space:nowrap;font-family:var(--serif);font-style:italic;font-size:26px;padding:14px 0}
+.marq span{display:inline-block;animation:drift 32s linear infinite}
+.marq b{font-style:normal;font-weight:400;margin:0 22px;opacity:.6}
+
+/* Carta + pedido */
+.carta{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.carta-grid{display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:start}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;position:sticky;top:64px;background:#fff;padding:12px 0;z-index:5}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--sage-dd);border-color:var(--sage-dd);color:#fff}
+.group{margin-bottom:44px}
+.group h3{font-family:var(--serif);font-weight:500;font-size:34px;margin:0 0 4px;color:var(--sage-dd)}
+.group > p{margin:0 0 16px;color:var(--ink2)}
+.item{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:18px 0;border-top:1px dashed var(--line)}
+.item h4{margin:0;font-size:18px;font-weight:600;letter-spacing:.01em}
+.item p{margin:4px 0 0;color:var(--ink2);font-size:15px}
+.item .meta{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink-d);margin-top:6px;font-weight:600}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.qty button{width:42px;height:42px;border:0;background:#fff;font-size:20px;line-height:1}
+.qty button:hover{background:var(--sage-l)}
+.qty output{min-width:28px;text-align:center;font-weight:600}
+.add{border:0;background:var(--sage-l);color:var(--sage-dd);border-radius:999px;padding:0 18px;height:42px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.add:hover{background:var(--pink-l)}
+.note{background:var(--pink-l);border-radius:16px;padding:14px 18px;font-size:15px;color:var(--sage-dd);margin-bottom:28px}
+
+.tk{position:sticky;top:84px;background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.tk h3{font-family:var(--serif);font-size:30px;font-weight:500;margin:0 0 2px;color:var(--sage-dd)}
+.tk .sub{margin:0 0 16px;color:var(--ink2);font-size:14px}
+.tk ul{list-style:none;margin:0 0 14px;padding:0;max-height:240px;overflow:auto}
+.tk li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tk li button{border:0;background:none;color:var(--ink2);font-size:13px;text-decoration:underline;padding:0}
+.tk .empty{color:var(--ink2);font-size:15px;padding:10px 0 16px}
+.field{display:block;margin:12px 0}
+.field span{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px;font-weight:600}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink)}
+.field textarea{min-height:70px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tk .btn{width:100%;margin-top:8px}
+.tk .fine{font-size:13px;color:var(--ink2);margin:10px 0 0}
+.err{color:#9b2c2c;font-size:14px;margin:6px 0 0;min-height:1em}
+.dock{display:none}
+@media (max-width:960px){
+  .carta-grid{grid-template-columns:1fr}
+  .tkwrap{position:fixed;inset:auto 0 0 0;z-index:50;transform:translateY(105%);transition:transform .3s}
+  .tkwrap.open{transform:none}
+  .tk{position:relative;top:0;border-radius:24px 24px 0 0;max-height:88vh;overflow:auto;padding-bottom:calc(24px + env(safe-area-inset-bottom));box-shadow:0 -20px 40px -20px rgba(0,0,0,.35)}
+  .scrim{position:fixed;inset:0;background:rgba(20,28,22,.45);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.open{opacity:1;pointer-events:auto}
+  .dock{display:flex;position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;justify-content:space-between;align-items:center;background:var(--sage-dd);color:#fff;border:0;border-radius:999px;padding:16px 22px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+  .dock[hidden]{display:none}
+  .tk .close{display:block}
+}
+.tk .close{display:none;position:absolute;right:16px;top:14px;border:0;background:var(--sage-l);border-radius:50%;width:36px;height:36px;font-size:20px}
+
+/* Tarjeta Tábora */
+.club{background:var(--sage-dd);color:#f3efe9;overflow:hidden}
+.club .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.club h2{font-family:var(--serif);font-weight:500;font-size:clamp(38px,5vw,58px);line-height:1;margin:10px 0 18px}
+.club h2 em{color:var(--pink)}
+.club p{color:#d7dcd5;max-width:460px}
+.club ol{list-style:none;margin:24px 0 30px;padding:0;display:grid;gap:14px}
+.club li{display:flex;gap:14px;align-items:flex-start}
+.club li b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--pink);color:var(--sage-dd);display:grid;place-items:center;font-size:14px}
+.club .eyebrow{color:var(--pink)}
+.pass{justify-self:center;width:min(340px,100%);background:linear-gradient(165deg,#6d8571,#4b5f4e);border-radius:24px;padding:22px;box-shadow:0 30px 60px -28px rgba(0,0,0,.7);transform:rotate(-3deg);color:#fff}
+.pass .top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.pass .top strong{font-family:var(--serif);font-size:24px;letter-spacing:.14em;font-weight:600}
+.pass .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:26px 0 18px}
+.pass .stamps span{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(255,255,255,.5);display:grid;place-items:center}
+.pass .stamps span.on{background:var(--pink);border:0}
+.pass .stamps span.on svg{width:58%;height:58%}
+.pass .rw{font-size:14px;opacity:.9}
+.pass .rw b{display:block;font-family:var(--serif);font-size:22px;opacity:1}
+.pass .code{margin-top:18px;background:#fff;border-radius:12px;height:62px;display:grid;place-items:center}
+.pass .code i{display:block;width:80%;height:34px;background:repeating-linear-gradient(90deg,#222 0 2px,transparent 2px 4px,#222 4px 5px,transparent 5px 8px,#222 8px 11px,transparent 11px 12px)}
+@media (max-width:860px){.club .wrap{grid-template-columns:1fr}.pass{transform:none}}
+
+/* Visitanos */
+.visit{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:stretch}
+.info{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px}
+.info dl{margin:0;display:grid;gap:22px}
+.info dt{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--pink-d);font-weight:600;margin-bottom:4px}
+.info dd{margin:0;font-family:var(--serif);font-size:26px;line-height:1.2;color:var(--sage-dd)}
+.info dd small{display:block;font-family:var(--sans);font-size:15px;color:var(--ink2);margin-top:4px}
+.info .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.shop{border-radius:var(--r);background:var(--pink-l);position:relative;overflow:hidden;min-height:320px}
+.shop svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:860px){.visit{grid-template-columns:1fr}}
+
+footer{background:var(--sage);color:#eef1ec;padding:46px 0 120px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer .brand{color:#fff}
+footer .brand small{color:#dfe6de}
+footer p{margin:0;font-size:14px;letter-spacing:.06em}
+footer a{color:var(--pink)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--sage-dd);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:60}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="preview" id="preview" role="note"><b>Vista previa</b> · Propuesta de Tábora para Tyta Patisserie. Fotos y precios se completan con Su.</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio">TYTA<small>PATISSERIE</small></a>
+    <nav aria-label="Secciones"><ul>
+      <li><a href="#especialidades">Especialidades</a></li>
+      <li><a href="#carta">Pedí</a></li>
+      <li><a href="#tarjeta">Tarjeta Tyta</a></li>
+      <li><a href="#visitanos">Visitanos</a></li>
+    </ul></nav>
+    <a class="btn btn-dark btn-sm" href="#carta">Pedir</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="ghost" aria-hidden="true">TYTA TYTA TYTA TYTA TYTA TYTA</div>
+  <div class="wrap">
+    <div>
+      <div class="kicker">Patisserie &amp; cafetería · Núñez</div>
+      <h1>Tyta <em>Patisserie</em></h1>
+      <div class="by">by Su Fernández</div>
+      <p class="hand">Excelencia y calidad, en cada detalle</p>
+      <div class="ctas">
+        <a class="btn btn-dark" href="#carta">Armá tu pedido</a>
+        <a class="btn btn-pink" href="#tarjeta">Tu tarjeta Tyta</a>
+      </div>
+      <div class="status" id="status" aria-live="polite"><i></i><span>Todos los días de 8 a 20</span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="plate">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+          <ellipse cx="200" cy="360" rx="170" ry="44" fill="#fff" opacity=".9"/>
+          <ellipse cx="200" cy="352" rx="150" ry="34" fill="#f7eef2"/>
+          <!-- pavlova -->
+          <path d="M80 330c0-40 30-70 120-70s120 30 120 70c0 18-54 30-120 30S80 348 80 330z" fill="#fffdf9"/>
+          <path d="M90 300c10-30 40-44 110-44s100 14 110 44c-30 16-70 22-110 22s-80-6-110-22z" fill="#fff6ec"/>
+          <path d="M96 296c18-26 56-34 104-34s86 8 104 34" fill="none" stroke="#ead9c6" stroke-width="3"/>
+          <path d="M110 286c26-20 160-20 180 0-30 14-150 14-180 0z" fill="#ffffff"/>
+          <circle cx="150" cy="262" r="18" fill="#c8385c"/><circle cx="144" cy="256" r="4" fill="#fff" opacity=".5"/>
+          <circle cx="186" cy="250" r="14" fill="#3e4a87"/><circle cx="212" cy="262" r="12" fill="#3e4a87"/>
+          <circle cx="242" cy="252" r="19" fill="#d8475e"/><circle cx="236" cy="246" r="4" fill="#fff" opacity=".5"/>
+          <circle cx="270" cy="268" r="11" fill="#7a2f5b"/><circle cx="128" cy="276" r="10" fill="#7a2f5b"/>
+          <path d="M196 236c8-14 22-18 30-12-10 2-18 8-24 18z" fill="#6f9a6e"/>
+          <path d="M200 238c-10-12-24-12-30-4 10 0 20 4 26 10z" fill="#89b087"/>
+          <!-- macarons -->
+          <g transform="translate(70 120)"><ellipse cx="40" cy="30" rx="40" ry="16" fill="#e9b4cf"/><rect x="2" y="30" width="76" height="12" rx="6" fill="#fff4ea"/><ellipse cx="40" cy="44" rx="40" ry="14" fill="#e3a4c3"/></g>
+          <g transform="translate(250 90) rotate(12)"><ellipse cx="40" cy="30" rx="40" ry="16" fill="#b9cdb6"/><rect x="2" y="30" width="76" height="12" rx="6" fill="#fff4ea"/><ellipse cx="40" cy="44" rx="40" ry="14" fill="#a8bea4"/></g>
+          <g transform="translate(160 40) rotate(-8)"><ellipse cx="40" cy="30" rx="40" ry="16" fill="#f3d6a4"/><rect x="2" y="30" width="76" height="12" rx="6" fill="#7b5340"/><ellipse cx="40" cy="44" rx="40" ry="14" fill="#ecc98f"/></g>
+        </svg>
+      </div>
+      <div class="tag"><b>Pavlovas &amp; macarons</b>Hechos en Núñez, todos los días</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="especialidades">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow">Nuestras especialidades</div><h2>Artesanía en cada detalle</h2></div>
+      <p>Tres clásicos de la casa para darte un gusto o para regalar.</p>
+    </div>
+    <div class="spec">
+      <article class="card reveal">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"><rect width="400" height="320" fill="#fbeef4"/><ellipse cx="200" cy="236" rx="150" ry="34" fill="#fff"/><path d="M90 222c0-34 26-60 110-60s110 26 110 60c0 14-50 24-110 24s-110-10-110-24z" fill="#fffdf9"/><path d="M104 196c26-18 166-18 192 0-30 12-162 12-192 0z" fill="#fff"/><circle cx="160" cy="176" r="16" fill="#c8385c"/><circle cx="198" cy="166" r="12" fill="#3e4a87"/><circle cx="234" cy="174" r="17" fill="#d8475e"/><circle cx="262" cy="186" r="10" fill="#7a2f5b"/><circle cx="136" cy="190" r="9" fill="#7a2f5b"/></svg></div>
+        <div class="body"><h3>Pavlovas</h3><p>Merengue crocante por fuera y suave por dentro, con crema y frutas.</p><a class="more" href="#g-pavlovas">Ver y pedir</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"><rect width="400" height="320" fill="#e6ece6"/><g transform="translate(70 120)"><ellipse cx="40" cy="30" rx="40" ry="16" fill="#e9b4cf"/><rect x="2" y="30" width="76" height="12" rx="6" fill="#fff4ea"/><ellipse cx="40" cy="44" rx="40" ry="14" fill="#e3a4c3"/></g><g transform="translate(160 100)"><ellipse cx="40" cy="30" rx="40" ry="16" fill="#f3d6a4"/><rect x="2" y="30" width="76" height="12" rx="6" fill="#7b5340"/><ellipse cx="40" cy="44" rx="40" ry="14" fill="#ecc98f"/></g><g transform="translate(250 130)"><ellipse cx="40" cy="30" rx="40" ry="16" fill="#b9cdb6"/><rect x="2" y="30" width="76" height="12" rx="6" fill="#fff4ea"/><ellipse cx="40" cy="44" rx="40" ry="14" fill="#a8bea4"/></g><g transform="translate(115 190)"><ellipse cx="40" cy="30" rx="40" ry="16" fill="#cfc2e6"/><rect x="2" y="30" width="76" height="12" rx="6" fill="#fff4ea"/><ellipse cx="40" cy="44" rx="40" ry="14" fill="#c1b2df"/></g><g transform="translate(205 200)"><ellipse cx="40" cy="30" rx="40" ry="16" fill="#f5c7b4"/><rect x="2" y="30" width="76" height="12" rx="6" fill="#fff4ea"/><ellipse cx="40" cy="44" rx="40" ry="14" fill="#efb59e"/></g></svg></div>
+        <div class="body"><h3>Macarons</h3><p>Sabores de la casa, en caja para llevar o para regalar.</p><a class="more" href="#g-macarons">Ver y pedir</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"><rect width="400" height="320" fill="#fbf1e7"/><rect x="100" y="120" width="200" height="130" rx="10" fill="#fff"/><rect x="100" y="120" width="200" height="34" rx="10" fill="#5f7563"/><rect x="190" y="120" width="20" height="130" fill="#e9b4cf"/><path d="M200 120c-30-40-70-30-60-6 8 18 46 10 60 6zm0 0c30-40 70-30 60-6-8 18-46 10-60 6z" fill="#e9b4cf"/><circle cx="200" cy="120" r="10" fill="#b5537f"/><text x="200" y="212" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#2c3a2f" font-style="italic">Felicidad</text></svg></div>
+        <div class="body"><h3>Cajas de Felicidad</h3><p>Una selección dulce de la casa, lista para regalar.</p><a class="more" href="#g-cajas">Ver y pedir</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><span>Pavlovas <b>✦</b> Macarons <b>✦</b> Cajas de Felicidad <b>✦</b> Cafetería <b>✦</b> Take away en Núñez <b>✦</b> Pavlovas <b>✦</b> Macarons <b>✦</b> Cajas de Felicidad <b>✦</b> Cafetería <b>✦</b> Take away en Núñez <b>✦</b></span></div>
+
+<section class="sec carta" id="carta">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow">Pedí para retirar</div><h2>Armá tu pedido</h2></div>
+      <p>Elegí, decinos cuándo pasás y te lo confirmamos por WhatsApp.</p>
+    </div>
+    <div class="carta-grid">
+      <div>
+        <div class="cats" id="cats" role="toolbar" aria-label="Categorías"></div>
+        <p class="note" id="price-note">Te confirmamos precio y disponibilidad por WhatsApp antes de que pases.</p>
+        <div id="menu"></div>
+      </div>
+      <div class="tkwrap" id="tkwrap">
+        <aside class="tk" id="tk" aria-labelledby="tk-title">
+          <button class="close" id="tk-close" type="button" aria-label="Cerrar pedido">×</button>
+          <h3 id="tk-title">Tu pedido</h3>
+          <p class="sub">Para retirar en 11 de Septiembre de 1888 2451.</p>
+          <div id="tk-empty" class="empty">Todavía no sumaste nada.</div>
+          <ul id="tk-list"></ul>
+          <form id="tk-form" novalidate>
+            <label class="field"><span>Tu nombre</span><input id="f-name" name="name" autocomplete="given-name" maxlength="40" required></label>
+            <div class="row2">
+              <label class="field"><span>Día</span><select id="f-day" name="day"></select></label>
+              <label class="field"><span>Hora</span><select id="f-time" name="time"></select></label>
+            </div>
+            <label class="field"><span>Nota (opcional)</span><textarea id="f-note" name="note" maxlength="240" placeholder="Ej.: es para regalar, sin frutos secos"></textarea></label>
+            <p class="err" id="tk-err" role="alert"></p>
+            <button class="btn btn-dark" type="submit">Enviar por WhatsApp</button>
+            <p class="fine">Se abre WhatsApp con tu pedido escrito. Lo mandás vos.</p>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec club" id="tarjeta">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Tarjeta Tyta</div>
+      <h2>Cada visita <em>suma</em></h2>
+      <p>Guardá la tarjeta de Tyta en tu celular y juntá sellos cada vez que comprás. Cuando la completás, te llevás un premio de la casa.</p>
+      <ol>
+        <li><b>1</b><span>Tocá el botón y guardala en Apple Wallet o Google Wallet. Sin descargar nada.</span></li>
+        <li><b>2</b><span>Mostrala en la caja y te sumamos un sello por compra.</span></li>
+        <li><b>3</b><span>Te avisamos en el celu cuando tenés tu premio.</span></li>
+      </ol>
+      <a class="btn btn-pink" id="club-btn" href="https://tabora.ar" target="_blank" rel="noopener">Sacá tu tarjeta</a>
+    </div>
+    <div class="pass reveal" aria-label="Ejemplo de la tarjeta de sellos en el celular" role="img">
+      <div class="top"><strong>TYTA</strong><span>Tarjeta de sellos</span></div>
+      <div class="stamps" id="stamps"></div>
+      <div class="rw"><b>Premio de la casa</b>al completar 10 sellos</div>
+      <div class="code"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="visitanos">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="eyebrow">Take away</div><h2>Visitanos</h2></div></div>
+    <div class="visit">
+      <div class="info reveal">
+        <dl>
+          <div><dt>Dirección</dt><dd>11 de Septiembre de 1888 2451<small>Núñez, CABA</small></dd></div>
+          <div><dt>Horario</dt><dd>Todos los días<small>De 8 a 20</small></dd></div>
+          <div><dt>Pedidos</dt><dd>WhatsApp 11 3030-2451<small>Te respondemos en el horario del local</small></dd></div>
+        </dl>
+        <div class="acts">
+          <a class="btn btn-dark btn-sm" id="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=11%20de%20Septiembre%20de%201888%202451%2C%20N%C3%BA%C3%B1ez%2C%20CABA">Cómo llegar</a>
+          <a class="btn btn-ghost btn-sm" id="wa-btn" target="_blank" rel="noopener" href="https://wa.me/5491130302451">WhatsApp</a>
+          <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://www.instagram.com/tyta.patisserie/">Instagram</a>
+        </div>
+      </div>
+      <div class="shop reveal" aria-hidden="true">
+        <svg viewBox="0 0 400 360" preserveAspectRatio="xMidYMid slice"><rect width="400" height="360" fill="#fbeef4"/><rect x="60" y="80" width="280" height="250" fill="#fff"/><path d="M50 80h300l-20 50H70z" fill="#5f7563"/><path d="M70 130h30l-6 22H70zm60 0h30l-4 22h-30zm60 0h30l-2 22h-30zm60 0h30v22h-30zm60 0h20v22h-18z" fill="#e9b4cf"/><rect x="90" y="180" width="110" height="150" fill="#e6ece6"/><rect x="220" y="180" width="90" height="90" fill="#e6ece6"/><text x="200" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="30" letter-spacing="8" fill="#2c3a2f">TYTA</text><circle cx="180" cy="260" r="4" fill="#5f7563"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio">TYTA<small>PATISSERIE</small></a>
+    <p>Web y tarjeta de sellos con <a href="https://tabora.ar" target="_blank" rel="noopener">Tábora</a></p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<button class="dock" id="dock" type="button" hidden><span>Ver mi pedido</span><span id="dock-n">0</span></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  // ── Configuración del local (cambiar acá) ──
+  var CONFIG = {
+    whatsapp: '5491130302451',
+    open: 8, close: 20,               // todos los días, hora de Buenos Aires
+    taboraHub: '',                    // enlace del cartel de Tábora (app.tabora.ar/r/CODIGO). Vacío: el botón lleva a tabora.ar
+    preview: true                     // aviso de vista previa arriba de todo
+  };
+  // Carta (una sola línea, JSON válido). price: null = se confirma por WhatsApp.
+  var MENU = [{"id":"pavlovas","cat":"Pavlovas","desc":"Merengue crocante por fuera y suave por dentro, con crema y frutas.","items":[{"id":"pavlova-individual","name":"Pavlova individual","desc":"Para darte un gusto.","price":null},{"id":"pavlova-compartir","name":"Pavlova para compartir","desc":"Para la mesa del domingo o un cumple.","price":null,"tag":"Consultá con anticipación"}]},{"id":"macarons","cat":"Macarons","desc":"Sabores de la casa, en caja.","items":[{"id":"macarons-6","name":"Caja de 6 macarons","desc":"Sabores surtidos.","price":null},{"id":"macarons-12","name":"Caja de 12 macarons","desc":"Sabores surtidos, ideal para regalar.","price":null}]},{"id":"cajas","cat":"Cajas de Felicidad","desc":"Una selección dulce de la casa, lista para regalar.","items":[{"id":"caja-felicidad","name":"Caja de Felicidad","desc":"Armada por Su con lo mejor del día.","price":null,"tag":"Para regalar"}]},{"id":"cafeteria","cat":"Cafetería","desc":"Para acompañar, para llevar.","items":[{"id":"cafe","name":"Café","desc":"Espresso o americano.","price":null},{"id":"cafe-con-leche","name":"Café con leche","desc":"","price":null},{"id":"capuccino","name":"Capuccino","desc":"","price":null}]}];
+
+  var $ = function(s){return document.querySelector(s);};
+  var cart = {};
+  var byId = {};
+  MENU.forEach(function(c){c.items.forEach(function(i){byId[i.id]=i;});});
+  try{ var saved = JSON.parse(localStorage.getItem('tyta-cart')||'{}'); Object.keys(saved).forEach(function(k){ if(byId[k] && saved[k]>0 && saved[k]<100) cart[k]=saved[k]|0; }); }catch(e){}
+
+  if(!CONFIG.preview){ var pv=$('#preview'); if(pv) pv.remove(); }
+  if(CONFIG.taboraHub && /^https:\/\/(app\.)?tabora\.ar\//.test(CONFIG.taboraHub)) $('#club-btn').href = CONFIG.taboraHub;
+  else $('#club-btn').textContent = 'Conocé Tábora';
+
+  // Hora de Buenos Aires (UTC-3, sin horario de verano)
+  function baNow(){ var d=new Date(Date.now()-3*3600e3); return {h:d.getUTCHours(), m:d.getUTCMinutes(), date:d}; }
+  function pad(n){return (n<10?'0':'')+n;}
+
+  function renderStatus(){
+    var n=baNow(), el=$('#status'), open = n.h>=CONFIG.open && n.h<CONFIG.close;
+    el.classList.toggle('closed',!open);
+    el.querySelector('span').textContent = open ? 'Abierto ahora · hasta las '+CONFIG.close+' h' : 'Cerrado ahora · abrimos a las '+CONFIG.open+' h';
+  }
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+  function renderMenu(){
+    var cats=$('#cats'), menu=$('#menu'), ch='', mh='';
+    MENU.forEach(function(c,ix){
+      ch += '<button class="chip" type="button" data-cat="'+c.id+'" aria-pressed="'+(ix===0)+'">'+esc(c.cat)+'</button>';
+      mh += '<div class="group" id="g-'+c.id+'"><h3>'+esc(c.cat)+'</h3><p>'+esc(c.desc)+'</p>';
+      c.items.forEach(function(i){
+        mh += '<div class="item"><div><h4>'+esc(i.name)+'</h4>'+(i.desc?'<p>'+esc(i.desc)+'</p>':'')+'<div class="meta">'+(i.price?('$ '+Number(i.price).toLocaleString('es-AR')):'Precio a confirmar')+(i.tag?' · '+esc(i.tag):'')+'</div></div><div data-ctl="'+i.id+'"></div></div>';
+      });
+      mh += '</div>';
+    });
+    cats.innerHTML=ch; menu.innerHTML=mh;
+    cats.addEventListener('click',function(e){
+      var b=e.target.closest('.chip'); if(!b) return;
+      cats.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed', String(x===b));});
+      var g=document.getElementById('g-'+b.dataset.cat); if(g) g.scrollIntoView({block:'start'});
+    });
+    menu.addEventListener('click',function(e){
+      var b=e.target.closest('button[data-act]'); if(!b) return;
+      var id=b.dataset.id, q=cart[id]||0;
+      if(b.dataset.act==='add'||b.dataset.act==='plus') q=Math.min(q+1,99);
+      if(b.dataset.act==='minus') q=Math.max(q-1,0);
+      if(q) cart[id]=q; else delete cart[id];
+      if(b.dataset.act==='add') toast(byId[id].name+' sumado');
+      update();
+      var f=document.querySelector('[data-ctl="'+id+'"] button'); if(f && b.dataset.act==='add') f.focus();
+    });
+  }
+
+  function renderControls(){
+    Object.keys(byId).forEach(function(id){
+      var box=document.querySelector('[data-ctl="'+id+'"]'); if(!box) return;
+      var q=cart[id]||0, name=esc(byId[id].name);
+      box.innerHTML = q ? '<div class="qty"><button type="button" data-act="minus" data-id="'+id+'" aria-label="Sacar uno de '+name+'">−</button><output aria-live="polite">'+q+'</output><button type="button" data-act="plus" data-id="'+id+'" aria-label="Sumar uno de '+name+'">+</button></div>'
+                        : '<button class="add" type="button" data-act="add" data-id="'+id+'">Sumar</button>';
+    });
+  }
+
+  function count(){ return Object.keys(cart).reduce(function(a,k){return a+cart[k];},0); }
+
+  function update(){
+    try{localStorage.setItem('tyta-cart',JSON.stringify(cart));}catch(e){}
+    renderControls();
+    var list=$('#tk-list'), ids=Object.keys(cart), h='';
+    ids.forEach(function(id){ h+='<li><span>'+cart[id]+' × '+esc(byId[id].name)+'</span><button type="button" data-rm="'+id+'">Sacar</button></li>'; });
+    list.innerHTML=h;
+    $('#tk-empty').hidden = ids.length>0;
+    var n=count(), dock=$('#dock');
+    dock.hidden = n===0;
+    $('#dock-n').textContent = n+(n===1?' producto':' productos');
+  }
+
+  $('#tk-list').addEventListener('click',function(e){ var b=e.target.closest('[data-rm]'); if(!b) return; delete cart[b.dataset.rm]; update(); });
+
+  function fillDays(){
+    var sel=$('#f-day'), n=baNow(), days=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'], h='';
+    for(var i=0;i<7;i++){
+      var d=new Date(n.date.getTime()+i*864e5);
+      if(i===0 && n.h>=CONFIG.close-1) continue;
+      var label = i===0?'Hoy':i===1?'Mañana':days[d.getUTCDay()].replace(/^./,function(c){return c.toUpperCase();})+' '+d.getUTCDate();
+      h+='<option value="'+i+'">'+label+'</option>';
+    }
+    sel.innerHTML=h; fillTimes();
+  }
+  function fillTimes(){
+    var sel=$('#f-time'), n=baNow(), today=$('#f-day').value==='0', h='';
+    for(var t=CONFIG.open*2; t<CONFIG.close*2; t++){
+      var hh=Math.floor(t/2), mm=t%2?30:0;
+      if(today && (hh*60+mm) < (n.h*60+n.m+45)) continue;
+      h+='<option>'+pad(hh)+':'+pad(mm)+'</option>';
+    }
+    sel.innerHTML=h||'<option value="">Sin horarios hoy</option>';
+  }
+  $('#f-day').addEventListener('change',fillTimes);
+
+  $('#tk-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var err=$('#tk-err'), name=$('#f-name').value.trim().replace(/\s+/g,' ');
+    err.textContent='';
+    if(!count()){ err.textContent='Sumá al menos un producto.'; return; }
+    if(name.length<2){ err.textContent='Contanos tu nombre.'; $('#f-name').focus(); return; }
+    if(!$('#f-time').value){ err.textContent='Elegí otro día: hoy ya no hay horarios.'; return; }
+    var dayTxt=$('#f-day').selectedOptions[0].textContent;
+    var lines=['Hola Tyta! Quiero hacer un pedido para retirar:',''];
+    Object.keys(cart).forEach(function(id){ lines.push('• '+cart[id]+' × '+byId[id].name); });
+    lines.push('', 'Retiro: '+dayTxt+' a las '+$('#f-time').value, 'Nombre: '+name);
+    var note=$('#f-note').value.trim(); if(note) lines.push('Nota: '+note);
+    lines.push('', '¿Me confirman precio y disponibilidad? Gracias!');
+    window.open('https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+  });
+
+  // Hoja del pedido en mobile
+  function sheet(open){ $('#tkwrap').classList.toggle('open',open); $('#scrim').classList.toggle('open',open); if(open) $('#tk-close').focus(); else $('#dock').focus(); }
+  $('#dock').addEventListener('click',function(){sheet(true);});
+  $('#tk-close').addEventListener('click',function(){sheet(false);});
+  $('#scrim').addEventListener('click',function(){sheet(false);});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && $('#tkwrap').classList.contains('open')) sheet(false); });
+
+  // Sellos de ejemplo
+  var st='', check='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#2c3a2f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  for(var i=0;i<10;i++) st+='<span class="'+(i<7?'on':'')+'">'+(i<7?check:'')+'</span>';
+  $('#stamps').innerHTML=st;
+
+  var toastT;
+  function toast(msg){ var t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove('show');},1600); }
+
+  window.addEventListener('scroll',function(){ $('#nav').classList.toggle('scrolled', window.scrollY>10); },{passive:true});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);} });},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  } else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+
+  renderStatus(); setInterval(renderStatus,60000);
+  renderMenu(); update(); fillDays();
+})();
+</script>
+</body>
+</html>
