@@ -52,22 +52,26 @@ function normalizeText(value) {
 const INTENT_RULES = [
   {re:/\b(pavlov\w*|merengu\w*)\b/,cats:["Pavlovas"]},
   {re:/\b(macaron\w*|macarrons?)\b/,cats:["Macarons"]},
-  {re:/\b(caja\w*|regal\w*|felicidad|sorpres\w*|cumple\w*|oficina)\b/,cats:["Cajas de Felicidad","Macarons","Pavlovas"]},
-  {re:/\b(cafe\w*|capuccino\w*|cortado\w*|te|infusion\w*|desayun\w*|meriend\w*)\b/,cats:["Cafetería"]},
-  {re:/\b(dulc\w*|postr\w*|tort\w*|compartir|encarg\w*)\b/,cats:["Pavlovas","Cajas de Felicidad","Macarons"]}
+  {re:/\b(tort\w*|tart\w*|vasca|cheesecake|queso|chocolate)\b/,cats:["Tortas y tartas"]},
+  {re:/\b(caja\w*|regal\w*|felicidad|sorpres\w*|cumple\w*|oficina)\b/,cats:["Cajas de Felicidad","Macarons","Tortas y tartas","Pavlovas"]},
+  {re:/\b(croissant\w*|medialuna\w*|cookie\w*|galleti\w*)\b/,cats:["Para acompañar"]},
+  {re:/\b(salad\w*|palta|avocado|tostad\w*|brunch|almuerz\w*)\b/,cats:["Salado y brunch"]},
+  {re:/\b(jugo\w*|naranja\w*|exprimid\w*)\b/,cats:["Jugos"]},
+  {re:/\b(cafe\w*|capuccino\w*|cortado\w*|te|infusion\w*|desayun\w*|meriend\w*)\b/,cats:["Cafetería","Para acompañar","Tortas y tartas"]},
+  {re:/\b(dulc\w*|postr\w*|compartir|encarg\w*)\b/,cats:["Tortas y tartas","Pavlovas","Cajas de Felicidad","Macarons"]}
 ];
 const STOP_WORDS = new Set(["mis","tus","sus","nos","familia","primo","primos","amigo","amigos","hijo","hijos","nene","nenes","chico","chicos","novia","novio","pareja","somos","persona","personas","quiero","queria","quisiera","comer","ir","que","qué","tienen","tenes","hay","con","para","por","una","uno","unos","unas","algo","de","del","la","el","los","las","me","recomendas","recomendás","cual","cuál","opciones","opcion","quiero","saber","en","y","o","un","es","sin","tacc"]);
 const TIME_DEFAULT_CATS = [
-  [8, 12, ["Cafetería", "Macarons", "Pavlovas"]],
-  [12, 20, ["Pavlovas", "Macarons", "Cajas de Felicidad", "Cafetería"]],
-  [20, 32, ["Pavlovas", "Cajas de Felicidad", "Macarons"]]
+  [8, 12, ["Cafetería", "Para acompañar", "Salado y brunch", "Tortas y tartas"]],
+  [12, 21, ["Tortas y tartas", "Pavlovas", "Macarons", "Cajas de Felicidad", "Cafetería"]],
+  [21, 32, ["Tortas y tartas", "Pavlovas", "Cajas de Felicidad", "Macarons"]]
 ];
 function timeDefaultCats() {
   let h = 20;
   try { h = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/Argentina/Buenos_Aires", hour: "numeric", hourCycle: "h23" }).format(new Date())); } catch (e) {}
-  if (h < 7) h += 24;
+  if (h < 8) h += 24;
   const slot = TIME_DEFAULT_CATS.find(([a, b]) => h >= a && h < b);
-  return slot ? slot[2] : TIME_DEFAULT_CATS[3][2];
+  return slot ? slot[2] : TIME_DEFAULT_CATS[2][2];
 }
 const EXTRA_ID = /^(salsa-|adicional-|recargo-)/;
 function findRelevantMenu(message) {
@@ -154,10 +158,11 @@ const SYSTEM_BASE = [
   "No inventes productos, sabores, ingredientes, precios, promociones, disponibilidad ni servicios. Si los resultados no alcanzan, decilo en una oración y sugerí escribirle a Tyta por WhatsApp al 11 3030-2451.",
   "La carta no publica precios todavía: si preguntan cuánto sale algo, decí que se confirma por WhatsApp al tomar el pedido. No declares ningún producto apto para celíacos ni sin alérgenos.",
   "Si piden una recomendación muy amplia, sugerí 2 o 3 opciones concretas de los resultados en lugar de hacer preguntas.",
-  "Datos del local (solo si los preguntan): 11 de Septiembre de 1888 2451, Núñez, CABA. Take away, sin delivery. Todos los días de 08:00 a 20:00. Pedidos y encargos por WhatsApp al 11 3030-2451.",
+  "Datos del local (solo si los preguntan): 11 de Septiembre de 1888 2451, Núñez, CABA. Se puede tomar algo ahí (hay mesas en la vereda) o pedir para retirar; sin delivery. Horario: martes a sábado de 08:00 a 21:00, domingo de 09:00 a 21:00 y lunes de 09:00 a 20:00. Pedidos y encargos por WhatsApp al 11 3030-2451.",
   "En ids poné hasta 6 IDs exactos de los productos que mencionás, en el mismo orden. act: 'reserva' si quieren encargar algo para otro día o para un evento, 'delivery' si preguntan por envío, si no 'none'.",
   "Ejemplos de tono (no copies los productos):",
   "Pregunta: algo para regalar → r: 'Para regalar, una Caja de Felicidad o una caja de 12 macarons.'",
+  "Pregunta: algo para la merienda → r: 'Una porción de torta vasca o la tarta de chocolate, con un capuccino.'",
   "Pregunta: tienen pavlova? → r: 'Sí: individual o para compartir; la grande conviene encargarla con anticipación.'",
   "Devolvé únicamente JSON con r, ids y act."
 ].join(String.fromCharCode(10));
