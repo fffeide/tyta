@@ -18,6 +18,7 @@ const ok = (c, msg) => { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) fai
     const res = await page.goto(base + '/', { waitUntil: 'load' });
     await page.waitForTimeout(300);
     await page.evaluate(() => document.querySelectorAll('.reveal').forEach(e => e.classList.add('in')));
+    await page.waitForTimeout(900);
     await page.screenshot({ path: shots + '/tyta-' + vp.name + '-pagina.png', fullPage: true });
     ok(res.status() === 200, vp.name + ': / responde 200');
     ok(!!res.headers()['content-security-policy'], vp.name + ': tiene CSP');

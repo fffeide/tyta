@@ -142,8 +142,8 @@ section{scroll-margin-top:70px}
 .dock{display:none}
 @media (max-width:960px){
   .carta-grid{grid-template-columns:1fr}
-  .tkwrap{position:fixed;inset:auto 0 0 0;z-index:50;transform:translateY(105%);transition:transform .3s}
-  .tkwrap.open{transform:none}
+  .tkwrap{position:fixed;inset:auto 0 0 0;z-index:50;transform:translateY(105%);visibility:hidden;transition:transform .3s,visibility .3s}
+  .tkwrap.open{transform:none;visibility:visible}
   .tk{position:relative;top:0;border-radius:24px 24px 0 0;max-height:88vh;overflow:auto;padding-bottom:calc(24px + env(safe-area-inset-bottom));box-shadow:0 -20px 40px -20px rgba(0,0,0,.35)}
   .scrim{position:fixed;inset:0;background:rgba(20,28,22,.45);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
   .scrim.open{opacity:1;pointer-events:auto}
@@ -197,7 +197,7 @@ footer a{color:var(--pink)}
 
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
-.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--sage-dd);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:60}
+.toast{position:fixed;left:50%;top:80px;transform:translate(-50%,-12px);background:var(--sage-dd);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:60}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
