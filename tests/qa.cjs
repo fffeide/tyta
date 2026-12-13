@@ -269,10 +269,10 @@ async function newPage(b, opts = {}) {
     check('Fotos reales servidas por el Worker', r.status === 200 && r.headers.get('content-type') === 'image/webp' && (await r.arrayBuffer()).byteLength > 5000);
     const q = await newPage(b, { w: 1280 });
     await q.goto(base + '/'); await q.waitForTimeout(300);
-    const hero = await q.evaluate(() => { const i = document.querySelector('.hero-bg img'), v = document.querySelector('.hero-bg video source'); return { src: i && i.getAttribute('src'), ok: !!i && i.complete && i.naturalWidth > 0, video: v && v.getAttribute('src'), h1: document.querySelector('.hero h1').textContent }; });
+    const hero = await q.evaluate(() => { const i = document.querySelector('.hero-bg img'), v = null; return { src: i && i.getAttribute('src'), ok: !!i && i.complete && i.naturalWidth > 0, h1: document.querySelector('.hero h1').textContent }; });
     r = await fetch(base + '/fotos/portada.mp4', { headers: { range: 'bytes=0-1023' } });
     check('Video de la portada servido por partes (206)', r.status === 206 && r.headers.get('content-type') === 'video/mp4', String(r.status));
-    check('Portada de Tyta (video hecho con sus fotos)', hero.src === '/fotos/portada-poster.webp' && hero.ok && hero.video === '/fotos/portada.mp4' && hero.h1 === 'Torta vasca, caféy mesas al sol.', JSON.stringify(hero));
+    check('Portada de Tyta (video hecho con sus fotos)', hero.src === '/fotos/portada-poster.webp' && hero.ok && /<video class="hero-vid"[^>]*><source src="\/fotos\/portada\.mp4"/.test(await (await fetch(base + '/')).text()) && hero.h1 === 'Torta vasca, caféy mesas al sol.', JSON.stringify(hero));
     const nav = await q.evaluate(() => ({ logo: document.querySelector('.nav .logo').textContent.trim(), fotos: [...document.querySelectorAll('#espacio img')].map(i => i.complete && i.naturalWidth > 0) }));
     check('Barra con "Tyta Patisserie" y 4 fotos del local', nav.logo === 'Tyta Patisserie' && nav.fotos.length === 4 && nav.fotos.every(Boolean), JSON.stringify(nav));
     const tops = await q.evaluate(() => [...document.querySelectorAll('#top3 img')].map(i => i.complete && i.naturalWidth > 0));
