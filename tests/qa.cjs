@@ -16,6 +16,9 @@ const ok = (c, msg) => { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) fai
     await page.exposeFunction('__qaOpen', u => { popup = u; });
     await page.addInitScript(() => { window.open = (u) => { window.__qaOpen(u); return null; }; });
     const res = await page.goto(base + '/', { waitUntil: 'load' });
+    await page.waitForTimeout(300);
+    await page.evaluate(() => document.querySelectorAll('.reveal').forEach(e => e.classList.add('in')));
+    await page.screenshot({ path: shots + '/tyta-' + vp.name + '-pagina.png', fullPage: true });
     ok(res.status() === 200, vp.name + ': / responde 200');
     ok(!!res.headers()['content-security-policy'], vp.name + ': tiene CSP');
     ok((await page.locator('#menu .item').count()) === 8, vp.name + ': carta con 8 productos');
@@ -38,7 +41,7 @@ const ok = (c, msg) => { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) fai
     ok(!!popup && popup.startsWith('https://wa.me/5491130302451?text='), vp.name + ': abre WhatsApp de Tyta');
     const txt = popup ? decodeURIComponent(popup.split('text=')[1]) : '';
     ok(txt.includes('2 × Caja de 12 macarons') && txt.includes('1 × Pavlova individual') && txt.includes('Nombre: Lucía'), vp.name + ': mensaje con productos y nombre');
-    await page.screenshot({ path: shots + '/tyta-' + vp.name + '.png', fullPage: false });
+    await page.screenshot({ path: shots + '/tyta-' + vp.name + '-pedido.png' });
     await page.reload();
     ok((await page.locator('#tk-list li').count()) === 2, vp.name + ': el pedido se guarda al recargar');
     ok(errors.length === 0, vp.name + ': sin errores de JavaScript ' + errors.join(' | '));
