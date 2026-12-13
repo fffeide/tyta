@@ -1,27 +1,34 @@
 # Tyta Patisserie · tyta.tabora.ar
 
-Web de Tyta Patisserie (by Su Fernández, Núñez): especialidades, pedido para retirar por WhatsApp y la tarjeta de sellos de Tábora.
-Mismo esquema que `fffeide/aquiles`: un Cloudflare Worker que sirve el HTML embebido.
+Web de Tyta Patisserie (by Su Fernández, 11 de Septiembre de 1888 2451, Núñez): carta, pedido para retirar por WhatsApp, asistente de texto con IA y la tarjeta de sellos de Tábora.
 
-| Ruta | Qué es |
+Hecha por [Tábora](https://tabora.ar) **sobre la base del sitio de Aquiles** (`fffeide/aquiles`, mismo motor: un Cloudflare Worker con el HTML embebido). Lo que no dice acá funciona igual que en Aquiles: ver `docs/`.
+
+## Qué cambia respecto de Aquiles
+
+| Qué | En Tyta |
 |---|---|
-| `index.html` | Toda la web (HTML, CSS y JS inline). Arriba del script: `CONFIG` (WhatsApp, horario, enlace de Tábora, aviso de vista previa) y `var MENU` (la carta, en una sola línea). |
-| `404.html` | Página de error. |
-| `worker/worker.js` | Rutas, headers de seguridad, `robots.txt`. `PREVIEW = true` la deja fuera de Google. |
-| `scripts/build-worker.mjs` | Valida la carta y el JS y genera `dist/worker.js`. |
-| `tests/` | `serve.mjs` corre el Worker en Node; `qa.cjs` prueba carta, pedido y WhatsApp en compu y celu (Playwright). |
-| `docs/oferta-tabora.md` | Qué le ofrecemos a Tyta y cómo se da de alta en Tábora con 7 días de Business. |
+| Carta | `scripts/carta.mjs` → `node scripts/apply-carta.mjs`. Pavlovas, Macarons (x6/x12 en una fila), Cajas de Felicidad y Cafetería. Precios en `null` ("Consultar", total "A confirmar"). |
+| Secciones | Pastelería y Cafetería. Franjas: mañana (8–12), tarde (12–20) y cerrado. |
+| Pedido | Solo retiro en el local (take away). Sin delivery ni mesas (`CONFIG.mesas` vacío). |
+| Fotos | Ilustraciones SVG en `fotos/` hasta tener fotos de Su. La galería del local se sacó. |
+| Marca | Verde salvia y rosa de su web actual. |
+| Tábora | Sección "Tarjeta Tyta" con la tarjeta de sellos. `CONFIG.taboraHub` = enlace del cartel (vacío: lleva a tabora.ar). |
+| Vista previa | `CONFIG.preview` (aviso arriba) y `PREVIEW` en `worker/worker.js` (robots.txt y X-Robots-Tag noindex). Pasar los dos a `false` cuando Tyta apruebe. |
+| Asistente | Mismo de Aquiles con el prompt, intenciones y preguntas de Tyta. Necesita el secreto `GEMINI_API_KEY` en Cloudflare; sin él, contesta lo local y busca en la carta. |
 
-## Cambiar algo
+## Flujo de cambio
 
-1. Editar `index.html` (carta en `MENU`, datos en `CONFIG`).
-2. `node scripts/build-worker.mjs`
-3. Commit y push. Esperar el check verde "Verificar sitio".
-4. Al llegar a `main`, Cloudflare publica solo (Workers Builds), una vez conectado.
+1. Carta: editar `scripts/carta.mjs` → `node scripts/apply-carta.mjs`.
+2. `node scripts/build-worker.mjs` → actualiza `dist/worker.js`.
+3. Probar: `KV=1 FAKE_KEY=x node tests/serve.mjs $PWD/dist/worker.js 8788` y `node tests/qa.cjs http://localhost:8788 /tmp`.
+4. Commit + push. El check "Verificar sitio" corre todo y deja capturas en la rama `capturas`.
+5. Al llegar a `main`, Cloudflare publica (Workers Builds), una vez conectado el repo y el dominio `tyta.tabora.ar`.
 
-## Antes de mostrarla como definitiva
+## Pendiente con Tyta
 
-- Fotos reales de Su (pavlovas, macarons, cajas, el local). Hoy hay ilustraciones.
-- Precios en `MENU` (`price`: número, o `null` = "a confirmar").
-- Enlace del cartel de Tábora en `CONFIG.taboraHub`.
-- Sacar la vista previa: `CONFIG.preview = false` y `PREVIEW = false` en el worker.
+- Fotos propias (y permiso), sabores de macarons y precios.
+- Qué sirven de cafetería (hoy: lista típica para confirmar).
+- Premio de la tarjeta y cuántos sellos.
+- Confirmar el WhatsApp de pedidos (hoy el de su web: 11 3030-2451).
+- Alta en Tábora con 7 días de Business: ver `docs/oferta-tabora.md`.

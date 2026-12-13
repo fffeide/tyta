@@ -1,9 +1,18 @@
-// Worker de Cloudflare para tyta.tabora.ar (Workers Builds publica cada push a main).
-// Publica dist/worker.js, que se genera con `node scripts/build-worker.mjs`. Sin secretos ni bindings.
+// Configuración del Worker "tyta" (tyta.tabora.ar) para Cloudflare (Workers Builds / `npx wrangler deploy`).
+// - Publica dist/worker.js, que solo se genera con `node scripts/build-worker.mjs` (valida carta y JavaScript).
+//   Si se edita index.html y no se vuelve a construir, producción no cambia.
+// - Sin IDs de cuenta: el KV AI_LIMITS se crea solo en el primer deploy (aprovisionamiento automático).
+// - keep_vars conserva las variables cargadas en el panel (SITE_URL, GEMINI_MODEL). Los secretos nunca se tocan.
+// - Microsoft Clarity: se activa cargando la variable CLARITY_ID en el panel (hoy no está).
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "tyta",
 	"main": "dist/worker.js",
 	"compatibility_date": "2026-11-01",
-	"observability": { "enabled": true }
+	"keep_vars": true,
+	"kv_namespaces": [{ "binding": "AI_LIMITS" }],
+	"observability": {
+		"enabled": true,
+		"traces": { "enabled": true }
+	}
 }
