@@ -786,7 +786,8 @@ a.maplink:hover{text-decoration-color:var(--accent)}
 </style>
 <style id="tyta">
 /* Tyta: aviso de vista previa, tarjeta de sellos (Tábora) y ajustes de marca sobre la base de Aquiles */
-.preview-bar{position:relative;z-index:60;background:#121a15;color:var(--mut);font:500 12.5px/1.4 var(--sans);letter-spacing:.02em;text-align:center;padding:8px 16px}
+.preview-bar{display:inline-block;margin:0 0 18px;padding:7px 14px;border-radius:99px;background:rgba(0,0,0,.28);border:1px solid rgba(233,180,207,.35);color:var(--mut);font:500 12.5px/1.4 var(--sans);letter-spacing:.02em}
+@media(max-width:700px){.hero-bg img{opacity:.42}}
 .preview-bar b{color:var(--accent);font-weight:600}
 .hero h1 .l:nth-child(2) em{color:var(--accent)}
 .club{background:radial-gradient(120% 90% at 85% 10%,rgba(233,180,207,.12),transparent 60%)}
@@ -813,7 +814,6 @@ a.maplink:hover{text-decoration-color:var(--accent)}
 <body>
 <script>document.documentElement.classList.add('js');(function(){var n=0;function send(d){if(n++>=3||!navigator.sendBeacon)return;try{d.p=location.pathname+location.search.slice(0,20);navigator.sendBeacon('/api/log',JSON.stringify(d))}catch(e){}}window.aqLog=send;window.addEventListener('error',function(e){send({t:'error',m:String(e.message||'').slice(0,200),l:e.lineno||0,c:e.colno||0})});window.addEventListener('unhandledrejection',function(e){send({t:'rejection',m:String(e.reason&&e.reason.message||e.reason||'').slice(0,200)})})})()</script>
 
-<div class="preview-bar" id="preview-bar" role="note"><b>Vista previa</b> · Propuesta de Tábora para Tyta Patisserie. Fotos y precios se completan con Su.</div>
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="logo" href="#" aria-label="Tyta Patisserie, inicio">Tyta</a>
@@ -829,6 +829,7 @@ a.maplink:hover{text-decoration-color:var(--accent)}
     <img src="/fotos/portada.svg" alt="" width="720" height="1280" decoding="async" fetchpriority="high" onload="this.classList.add('ok')" onerror="this.remove()">
   </figure>
   <div class="wrap hero-in">
+    <p class="preview-bar fade" id="preview-bar" role="note"><b>Vista previa</b> · Propuesta de Tábora para Tyta. Fotos y precios se completan con Su.</p>
     <div class="status fade" id="status" style="animation-delay:.05s"><span class="dot"></span><span id="statustxt">Todos los días · 08:00 a 20:00</span></div>
     <h1 aria-label="Tyta Patisserie"><span class="l"><span>Tyta</span></span><span class="l"><span><em>Patisserie</em></span></span></h1>
     <p class="lede fade" style="animation-delay:.45s">By Su Fernández. Pavlovas, macarons y Cajas de Felicidad en Núñez. Armá tu pedido y pasá a retirarlo.</p>
