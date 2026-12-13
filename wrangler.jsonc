@@ -1,0 +1,9 @@
+// Worker de Cloudflare para tyta.tabora.ar (Workers Builds publica cada push a main).
+// Publica dist/worker.js, que se genera con `node scripts/build-worker.mjs`. Sin secretos ni bindings.
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "tyta",
+	"main": "dist/worker.js",
+	"compatibility_date": "2026-11-01",
+	"observability": { "enabled": true }
+}
