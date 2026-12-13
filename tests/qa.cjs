@@ -26,19 +26,22 @@ async function newPage(b, opts = {}) {
   const b = await chromium.launch();
 
   // 1) Franjas horarias (hora de Buenos Aires = UTC-3)
-  const slots = [['07:59', 'Toda la carta', 'Cerrado ahora · abre a las 8:00'], ['08:00', 'Mañana', 'Abierto ahora · hasta las 20:00'], ['11:59', 'Mañana', 'Abierto ahora · hasta las 20:00'], ['12:00', 'Tarde', 'Abierto ahora · hasta las 20:00'], ['19:59', 'Tarde', 'Abierto ahora · hasta las 20:00'], ['20:00', 'Toda la carta', 'Cerrado ahora · abre a las 8:00'], ['03:00', 'Toda la carta', 'Cerrado ahora · abre a las 8:00']];
-  for (const [hhmm, want, wantStatus] of slots) {
+  // Horario de Google Maps: martes a sábado 8 a 21, domingo 9 a 21, lunes 9 a 20. El 5/12/2026 es sábado, el 6 domingo y el 7 lunes.
+  const slots = [['07:59', 'Toda la carta', 'Cerrado ahora · abre a las 8:00'], ['08:00', 'Mañana', 'Abierto ahora · hasta las 21:00'], ['11:59', 'Mañana', 'Abierto ahora · hasta las 21:00'], ['12:00', 'Tarde', 'Abierto ahora · hasta las 21:00'], ['20:59', 'Tarde', 'Abierto ahora · hasta las 21:00'], ['21:00', 'Toda la carta', 'Cerrado ahora · abre a las 9:00'], ['03:00', 'Toda la carta', 'Cerrado ahora · abre a las 8:00'],
+    ['6 08:30', 'Toda la carta', 'Cerrado ahora · abre a las 9:00'], ['6 09:00', 'Mañana', 'Abierto ahora · hasta las 21:00'], ['7 19:59', 'Tarde', 'Abierto ahora · hasta las 20:00'], ['7 20:00', 'Toda la carta', 'Cerrado ahora · abre a las 8:00']];
+  for (const [slot, want, wantStatus] of slots) {
+    const [day, hhmm] = slot.includes(' ') ? [Number(slot.split(' ')[0]), slot.split(' ')[1]] : [5, slot];
     const [h, m] = hhmm.split(':').map(Number);
-    const t = Date.UTC(2026, 11, 5, h + 3, m); // BA -> UTC
+    const t = Date.UTC(2026, 11, day, h + 3, m); // BA -> UTC
     const p = await newPage(b, { time: t });
     await p.goto(base + '/'); await p.waitForTimeout(300);
     const r = await p.evaluate(() => ({ label: document.querySelector('#moment-label b').textContent, groups: [...document.querySelectorAll('.menu-collection b')].map(x => x.textContent), status: document.querySelector('#statustxt').textContent }));
-    check('Franja ' + hhmm + ' → ' + want + ' / ' + wantStatus, r.label === want && r.status === wantStatus, r.label + ' | grupos: ' + r.groups.join(',') + ' | ' + r.status);
+    check('Franja ' + slot + ' → ' + want + ' / ' + wantStatus, r.label === want && r.status === wantStatus, r.label + ' | grupos: ' + r.groups.join(',') + ' | ' + r.status);
     await p.context().close();
   }
 
   // 1b) Orden de la carta según la hora
-  for (const [hhmm, tab, first] of [['08:30', 'Cafetería', 'Café'], ['13:00', 'Pastelería', 'Pavlovas'], ['17:00', 'Pastelería', 'Pavlovas'], ['21:30', 'Pastelería', 'Pavlovas']]) {
+  for (const [hhmm, tab, first] of [['08:30', 'Cafetería', 'Café'], ['13:00', 'Pastelería', 'Tortas y tartas'], ['17:00', 'Pastelería', 'Tortas y tartas'], ['21:30', 'Pastelería', 'Tortas y tartas']]) {
     const [h, m] = hhmm.split(':').map(Number);
     const q = await newPage(b, { time: Date.UTC(2026, 11, 5, h + 3, m) });
     await q.goto(base + '/'); await q.waitForTimeout(300);
@@ -152,7 +155,7 @@ async function newPage(b, opts = {}) {
   check('Intención local "encargar" sin llamar a la API', apiCalls === 0 && /WhatsApp/.test(a), a.replace(/\n/g, ' '));
   check('Botón encargar por WhatsApp', !!(await p.$('#assistant-result a[href*="wa.me/5491130302451"]')));
   a = await ask('¿Cuál es el horario?');
-  check('Intención local "horario"', apiCalls === 0 && /8:00/.test(a) && /20:00/.test(a), a);
+  check('Intención local "horario"', apiCalls === 0 && /8:00/.test(a) && /21:00/.test(a) && /lunes/.test(a), a);
   await p.waitForTimeout(500);
   check('Sin aviso de cookies', !(await p.$('#cookie-note')));
   a = await ask('¿Qué me recomendás para un regalo especial?');
@@ -262,17 +265,19 @@ async function newPage(b, opts = {}) {
     check('/api/health OK con la carta cargada', r.status === 200 && h.ok && h.menuCategories > 0, JSON.stringify(h));
     r = await fetch(base + '/api/log', { method: 'POST', body: JSON.stringify({ t: 'error', m: 'prueba' }) });
     check('/api/log acepta reportes (204)', r.status === 204);
-    r = await fetch(base + '/fotos/pavlova.svg');
-    check('Ilustraciones servidas por el Worker', r.status === 200 && r.headers.get('content-type') === 'image/svg+xml' && (await r.text()).includes('<svg'));
+    r = await fetch(base + '/fotos/tarta.webp');
+    check('Fotos reales servidas por el Worker', r.status === 200 && r.headers.get('content-type') === 'image/webp' && (await r.arrayBuffer()).byteLength > 5000);
     const q = await newPage(b, { w: 1280 });
     await q.goto(base + '/'); await q.waitForTimeout(300);
     const hero = await q.evaluate(() => { const i = document.querySelector('.hero-bg img'); return { src: i && i.getAttribute('src'), ok: !!i && i.complete && i.naturalWidth > 0, video: !!document.querySelector('.hero-bg video'), h1: document.querySelector('.hero h1').textContent }; });
-    check('Portada de Tyta (ilustración, sin video de Aquiles)', hero.src === '/fotos/portada.svg' && hero.ok && !hero.video && hero.h1 === 'TytaPatisserie', JSON.stringify(hero));
+    check('Portada de Tyta (foto de la esquina, sin video de Aquiles)', hero.src === '/fotos/portada.webp' && hero.ok && !hero.video && hero.h1 === 'Pastelería europeaen una esquina tranquila.', JSON.stringify(hero));
+    const nav = await q.evaluate(() => ({ logo: document.querySelector('.nav .logo').textContent.trim(), fotos: [...document.querySelectorAll('#espacio img')].map(i => i.complete && i.naturalWidth > 0) }));
+    check('Barra con "Tyta Patisserie" y 4 fotos del local', nav.logo === 'Tyta Patisserie' && nav.fotos.length === 4 && nav.fotos.every(Boolean), JSON.stringify(nav));
     const tops = await q.evaluate(() => [...document.querySelectorAll('#top3 img')].map(i => i.complete && i.naturalWidth > 0));
-    check('Destacados con su ilustración', tops.length >= 3 && tops.every(Boolean), JSON.stringify(tops));
+    check('Destacados con su foto', tops.length >= 3 && tops.every(Boolean), JSON.stringify(tops));
     await q.$eval('#tarjeta', e => e.scrollIntoView()); await q.waitForTimeout(500);
-    const club = await q.evaluate(() => ({ stamps: document.querySelectorAll('#pass-stamps span').length, on: document.querySelectorAll('#pass-stamps span.on').length, btn: document.querySelector('#club-btn').href, preview: !!document.querySelector('#preview-bar') }));
-    check('Tarjeta Tyta: 10 sellos (7 marcados) y botón a Tábora', club.stamps === 10 && club.on === 7 && /^https:\/\/tabora\.ar/.test(club.btn) && club.preview, JSON.stringify(club));
+    const club = await q.evaluate(() => ({ stamps: document.querySelectorAll('#pass-stamps span').length, on: document.querySelectorAll('#pass-stamps span.on').length, btn: document.querySelector('#club-btn').href, preview: !!document.querySelector('#preview-bar'), bars: document.querySelectorAll('#pass-barcode rect').length, steps: [...document.querySelectorAll('.club-steps li strong')].map(x => x.textContent) }));
+    check('Tarjeta Tyta: 10 sellos (7 marcados) y botón a Tábora', club.stamps === 10 && club.on === 7 && /^https:\/\/tabora\.ar/.test(club.btn) && !club.preview && club.bars > 20 && club.steps.length === 3, JSON.stringify(club));
     await q.screenshot({ path: out + '/qa-tarjeta.png', clip: await (await q.$('#tarjeta')).boundingBox() });
     {
       const cm = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference' });

@@ -8,13 +8,13 @@ Hecha por [Tábora](https://tabora.ar) **sobre la base del sitio de Aquiles** (`
 
 | Qué | En Tyta |
 |---|---|
-| Carta | `scripts/carta.mjs` → `node scripts/apply-carta.mjs`. Pavlovas, Macarons (x6/x12 en una fila), Cajas de Felicidad y Cafetería. Precios en `null` ("Consultar", total "A confirmar"). |
-| Secciones | Pastelería y Cafetería. Franjas: mañana (8–12), tarde (12–20) y cerrado. |
-| Pedido | Solo retiro en el local (take away). Sin delivery ni mesas (`CONFIG.mesas` vacío). |
-| Fotos | Ilustraciones SVG en `fotos/` hasta tener fotos de Su. La galería del local se sacó. |
-| Marca | Verde salvia y rosa de su web actual. |
-| Tábora | Sección "Tarjeta Tyta" con la tarjeta de sellos. `CONFIG.taboraHub` = enlace del cartel (vacío: lleva a tabora.ar). |
-| Vista previa | `CONFIG.preview` (aviso arriba) y `PREVIEW` en `worker/worker.js` (robots.txt y X-Robots-Tag noindex). Pasar los dos a `false` cuando Tyta apruebe. |
+| Carta | `scripts/carta.mjs` → `node scripts/apply-carta.mjs`. Tortas y tartas, Pavlovas, Macarons (x6/x12 en una fila), Cajas de Felicidad, Café, Para acompañar, Salado y brunch y Jugos (de su web, su ficha de Google Maps y las reseñas). Precios en `null` ("Consultar", total "A confirmar"). |
+| Secciones | Pastelería y Cafetería. Horario de Google Maps en `HOURS` (mar–sáb 8–21, dom 9–21, lun 9–20). Franjas: mañana (apertura–12), tarde (12–cierre) y cerrado. |
+| Pedido | El pedido de la web es para retirar. Sin delivery ni QR de mesas (`CONFIG.mesas` vacío), aunque el local tiene mesas. |
+| Fotos | Fotos reales del local que Tyta subió a Google Maps (`fotos/*.webp`): portada, destacados y la galería "El local". |
+| Marca | Verde de la fachada, madera y crema. Logo en Antonio, como el cartel de la puerta. |
+| Tábora | Sección "Tarjeta Tyta" con la misma tarjeta de Tábora (`WalletPassCard`, color verde de Wallet, código CODE128 e inclinación). `CONFIG.taboraHub` = enlace del cartel (vacío: lleva a tabora.ar). |
+| Vista previa | Sin cartel en la página. `PREVIEW` en `worker/worker.js` (robots.txt y X-Robots-Tag noindex). Pasar a `false` cuando Tyta apruebe. |
 | Asistente | Mismo de Aquiles con el prompt, intenciones y preguntas de Tyta. Necesita el secreto `GEMINI_API_KEY` en Cloudflare; sin él, contesta lo local y busca en la carta. |
 
 ## Flujo de cambio
