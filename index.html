@@ -815,7 +815,7 @@ a.maplink:hover{text-decoration-color:var(--accent)}
 .club .btn.is-soon{cursor:default;opacity:.9}
 .club .btn.is-soon:hover{background:#14532d}
 .club .btn .soon{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-left:2px}
-@media(max-width:860px){.club-in{grid-template-columns:1fr;grid-template-areas:"txt" "card"}.club-in>.card-stage{margin-top:-8px}}
+@media(max-width:860px){.club-in{display:flex;flex-direction:column;align-items:stretch;gap:0}.club-in>.rv:first-child{display:contents}.club-in h2{order:0}.club-in>.card-stage{order:1;margin:8px 0 4px}.club-lede{order:2;margin-top:8px}#club-btn{order:3;align-self:flex-start}}
 /* Tarjeta: copia de WalletPassCard + LoyaltyCard del Hub de Tábora (Tailwind traducido), color "green" de Wallet */
 .card-stage{perspective:1100px;display:grid;place-items:center;padding:18px 0}
 .card-tilt{--rx:0deg;--ry:0deg;--s:1;--px:50%;--py:50%;position:relative;width:min(100%,360px);transform:rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--s));transform-style:preserve-3d;will-change:transform;touch-action:manipulation;border-radius:24px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
