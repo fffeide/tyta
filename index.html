@@ -346,6 +346,20 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 .cat.vinos.open .cat-items{display:block}
 /* Las variantes comparten el mismo patrón compacto en toda la carta. */
 @media(max-width:700px){.assistant{padding:10px}.empanada-variants button{font-size:10.5px}}
+
+/* Navidad destacada */
+.xmas{padding:clamp(56px,8vw,100px) 0 0}
+.xmas-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:center;background:var(--bg2);border:1px solid rgba(244,234,216,.08);border-radius:clamp(28px,4vw,48px);padding:clamp(18px,3vw,32px)}
+.xmas-ph{border-radius:clamp(20px,3vw,36px);overflow:hidden;aspect-ratio:4/5;background:var(--bg3)}
+.xmas-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.xmas h2{margin:10px 0 14px}
+.xmas-list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:0}
+.xmas-list li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.xmas-list li b{font-weight:500}
+.xmas-list li span{font:500 14px var(--mono);color:var(--accent);white-space:nowrap}
+.xmas-note{font-size:13px;color:var(--mut);margin:0 0 20px}
+.xmas-cta{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){.xmas-in{grid-template-columns:minmax(0,1fr)}.xmas-ph{aspect-ratio:4/3}}
 </style>
 <noscript><style>.ph img{opacity:1!important;transform:none!important}.js .rv{opacity:1}
 /* Aquiles refinements */
@@ -795,12 +809,12 @@ a.maplink:hover{text-decoration-color:var(--accent)}
 .hero h1 em{font-size:1em;letter-spacing:-.02em}
 @media(max-width:600px){.hero h1{font-size:clamp(34px,10vw,52px)}}
 .hero h1 .l:nth-child(2) em{color:var(--accent)}
-.hero h1.hero-logo{font-size:clamp(40px,4.8vw,76px);line-height:1;letter-spacing:0;max-width:100%}
-.hero h1.hero-logo .logo-tyta{display:inline-flex;align-items:baseline;font:400 1em/1 'Antonio',var(--sans);letter-spacing:.12em;gap:.3em;text-transform:uppercase;white-space:nowrap}
+.hero h1.hero-logo{font-size:clamp(52px,6.2vw,96px);line-height:1;letter-spacing:0;max-width:100%}
+.hero h1.hero-logo .logo-tyta{display:inline-flex;align-items:baseline;font:400 1em/1 'Antonio',var(--sans);letter-spacing:.07em;gap:.26em;text-transform:uppercase;white-space:nowrap}
 .hero h1.hero-logo .logo-tyta span{font-weight:300;opacity:.85}
-.hero h1.hero-logo .l:nth-child(2){font-size:.36em;margin-top:.5em}
+.hero h1.hero-logo .l:nth-child(2){font-size:.48em;margin-top:.3em}
 .hero h1.hero-logo .l:nth-child(2) em{font:italic 400 1em/1.1 var(--serif);letter-spacing:-.01em}
-@media(max-width:600px){.hero h1.hero-logo{font-size:min(8.4vw,44px)}.hero h1.hero-logo .logo-tyta{letter-spacing:.08em;gap:.24em}.hero h1.hero-logo .l:nth-child(2){font-size:.56em}}
+@media(max-width:600px){.hero h1.hero-logo{font-size:min(11.2vw,58px)}.hero h1.hero-logo .logo-tyta{letter-spacing:.04em;gap:.22em}.hero h1.hero-logo .l:nth-child(2){font-size:.6em}}
 .sec h2 em,.vis h2 em{color:var(--green)}
 .kick{color:var(--accent)}
 @media(min-width:1021px){.hero-bg{width:min(60%,880px)}}
@@ -824,7 +838,7 @@ a.maplink:hover{text-decoration-color:var(--accent)}
 .card-tilt{--rx:0deg;--ry:0deg;--s:1;--px:50%;--py:50%;position:relative;width:min(100%,360px);transform:rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--s));transform-style:preserve-3d;will-change:transform;touch-action:manipulation;border-radius:24px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
 .card-shine{position:absolute;inset:0;border-radius:24px;pointer-events:none;background:radial-gradient(circle at var(--px) var(--py),rgba(255,255,255,.14),transparent 42%),linear-gradient(115deg,transparent 28%,rgba(255,255,255,.09) 41%,transparent 54%);mix-blend-mode:soft-light}
 @media(prefers-reduced-motion:reduce){.card-tilt{transform:none}}
-.wpc{width:100%;border-radius:24px;padding:20px;color:#fff;background:#2f6b4c;border:1px solid rgba(255,255,255,.15);box-shadow:0 25px 50px -12px rgba(0,0,0,.25);display:flex;flex-direction:column;justify-content:space-between;user-select:none;-webkit-user-select:none;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wpc{width:100%;border-radius:24px;padding:20px;color:#fff;background:#14532d;border:1px solid rgba(255,255,255,.15);box-shadow:0 25px 50px -12px rgba(0,0,0,.25);display:flex;flex-direction:column;justify-content:space-between;user-select:none;-webkit-user-select:none;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
 @media(min-width:640px){.wpc{padding:24px}}
 .wpc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}
 .wpc-biz{display:flex;align-items:center;gap:10px;min-width:0}
@@ -855,7 +869,7 @@ a.maplink:hover{text-decoration-color:var(--accent)}
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="logo logo-tyta" href="#" aria-label="Tyta Patisserie, inicio">Tyta <span>Patisserie</span></a>
-    <nav class="nav-links" aria-label="Principal"><a href="#carta">Carta</a><a href="#espacio">El local</a><a href="#tarjeta">Tarjeta Tyta</a><a href="#visitanos">Visitanos</a></nav>
+    <nav class="nav-links" aria-label="Principal"><a href="#carta">Carta</a><a href="#navidad">Navidad</a><a href="#espacio">El local</a><a href="#tarjeta">Tarjeta Tyta</a><a href="#visitanos">Visitanos</a></nav>
     <a class="btn btn-accent" href="#carta" id="navcta">Pedir <span class="arr"><svg class="ic" viewBox="0 0 24 24" width="14" height="14"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
   </div>
 </header>
@@ -869,7 +883,7 @@ a.maplink:hover{text-decoration-color:var(--accent)}
   </figure>
   <div class="wrap hero-in">
     <h1 class="hero-logo" aria-label="Tyta Patisserie, by Su Fernández"><span class="l"><span class="logo-tyta">Tyta <span>Patisserie</span></span></span><span class="l"><span><em>by Su Fernández</em></span></span></h1>
-    <p class="lede fade" style="animation-delay:.45s">Torta vasca, tartas, pavlovas y café para quedarte en la vereda o llevar. Armá tu pedido y pasalo a buscar.</p>
+    <p class="lede fade" style="animation-delay:.45s">Torta vasca, tartas, pavlovas y café para quedarte en la vereda o llevar.</p>
     <div class="hero-cta fade" style="animation-delay:.55s">
       <a class="btn btn-accent" href="#carta">Armá tu pedido <span class="arr"><svg class="ic" viewBox="0 0 24 24" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Tyta%20Patisserie%2C%2011%20de%20Septiembre%20de%201888%202451%2C%20N%C3%BA%C3%B1ez%2C%20CABA" target="_blank" rel="noopener">Cómo llegar</a>
@@ -886,6 +900,31 @@ a.maplink:hover{text-decoration-color:var(--accent)}
   <span>Torta vasca</span><span><i>✦</i></span><span>Pavlovas</span><span><i>✦</i></span><span>Macarons</span><span><i>✦</i></span><span>Cajas de Felicidad</span><span><i>✦</i></span><span>Café</span><span><i>✦</i></span>
   <span>Torta vasca</span><span><i>✦</i></span><span>Pavlovas</span><span><i>✦</i></span><span>Macarons</span><span><i>✦</i></span><span>Cajas de Felicidad</span><span><i>✦</i></span><span>Café</span><span><i>✦</i></span>
 </div></div>
+
+<!-- ============ NAVIDAD ============ -->
+<section class="sec xmas" id="navidad">
+  <div class="wrap">
+    <div class="xmas-in rv">
+      <figure class="xmas-ph"><img src="/fotos/mesa.webp" alt="Mesa dulce navideña de Tyta: pan dulce, corona de adviento, grageas, turrones y macarons" width="623" height="960" loading="lazy" decoding="async"></figure>
+      <div>
+        <span class="kick">Navidad</span>
+        <h2>Navidad en <em>Tyta.</em></h2>
+        <ul class="xmas-list">
+          <li><b>Mesa dulce navideña grande</b><span>$170.000</span></li>
+          <li><b>Mesa dulce navideña chica</b><span>$125.000</span></li>
+          <li><b>Pan dulce de frutos secos</b><span>desde $28.000</span></li>
+          <li><b>Pan dulce de naranja y chocolate</b><span>desde $26.000</span></li>
+          <li><b>Corona de adviento, macarons y turrones</b><span>consultá</span></li>
+        </ul>
+        <p class="xmas-note">Pedidos con 24 a 48 horas de anticipación.</p>
+        <div class="xmas-cta">
+          <a class="btn btn-accent" href="#carta" id="xmas-ver">Ver Navidad en la carta <span class="arr"><svg class="ic" viewBox="0 0 24 24" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="btn btn-ghost" href="https://wa.me/5491130302451?text=Hola%20Tyta!%20Quiero%20encargar%20algo%20de%20Navidad." target="_blank" rel="noopener">Encargar por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ============ CARTA + COMANDA ============ -->
 <section class="sec" id="carta">
@@ -1912,6 +1951,9 @@ window.addEventListener('load',function(){setTimeout(function(){var m=document.g
     },{threshold:.25}).observe(v);
   });
 })();
+
+  // Navidad: el botón abre la sección Navidad de la carta.
+  (function(){var b=document.getElementById('xmas-ver');if(!b)return;b.addEventListener('click',function(){setTimeout(function(){var h=[].slice.call(document.querySelectorAll('.m-cat-head')).find(function(x){return /^Navidad/.test(x.textContent.trim())});if(!h)return;var c=h.closest('.m-cat');if(c&&!c.classList.contains('open'))h.click();c&&c.scrollIntoView({behavior:'smooth',block:'start'})},350)})})();
 </script>
 </body>
 </html>
