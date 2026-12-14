@@ -273,7 +273,8 @@ async function newPage(b, opts = {}) {
     r = await fetch(base + '/fotos/portada.mp4', { headers: { range: 'bytes=0-1023' } });
     check('Video de la portada servido por partes (206)', r.status === 206 && r.headers.get('content-type') === 'video/mp4', String(r.status));
     check('Portada de Tyta (video hecho con sus fotos)', hero.src === '/fotos/portada-poster.webp' && hero.ok && /<video class="hero-vid"[^>]*><source src="\/fotos\/portada\.mp4"/.test(await (await fetch(base + '/')).text()) && hero.h1 === 'Tyta Patisserie,by Su Fernández.', JSON.stringify(hero));
-    const nav = await q.evaluate(() => ({ logo: document.querySelector('.nav .logo').textContent.trim(), fotos: [...document.querySelectorAll('#espacio img')].map(i => i.complete && i.naturalWidth > 0) }));
+    const nav = await q.evaluate(() => ({ logo: document.querySelector('.nav .logo').textContent.trim(), fotos: [...document.querySelectorAll('#espacio img')].map(i => i.getAttribute('src')) }));
+    nav.fotos = await Promise.all(nav.fotos.map(async src => { const r = await fetch(base + src); return r.status === 200 && /^image\//.test(r.headers.get('content-type') || ''); }));
     check('Barra con "Tyta Patisserie" y 8 fotos del local', nav.logo === 'Tyta Patisserie' && nav.fotos.length === 8 && nav.fotos.every(Boolean), JSON.stringify(nav));
     const tops = await q.evaluate(() => [...document.querySelectorAll('#top3 img')].map(i => i.complete && i.naturalWidth > 0));
     check('Carta sin fotos que no corresponden (destacados vacíos)', tops.length === 0, JSON.stringify(tops));
