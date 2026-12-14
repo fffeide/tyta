@@ -11,6 +11,8 @@
 	"compatibility_date": "2026-11-01",
 	"keep_vars": true,
 	"kv_namespaces": [{ "binding": "AI_LIMITS" }],
+	// Fotos y video: originales sin comprimir en originales/ y copias livianas para la web en web/ (si faltan, se usan las embebidas).
+	"r2_buckets": [{ "binding": "MEDIA", "bucket_name": "tyta-media" }],
 	"observability": {
 		"enabled": true,
 		"traces": { "enabled": true }
