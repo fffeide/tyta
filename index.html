@@ -347,19 +347,6 @@ h2 em{font-style:italic;font-weight:400;color:var(--mut)}
 /* Las variantes comparten el mismo patrón compacto en toda la carta. */
 @media(max-width:700px){.assistant{padding:10px}.empanada-variants button{font-size:10.5px}}
 
-/* Navidad destacada */
-.xmas{padding:clamp(56px,8vw,100px) 0 0}
-.xmas-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:center;background:var(--bg2);border:1px solid rgba(244,234,216,.08);border-radius:clamp(28px,4vw,48px);padding:clamp(18px,3vw,32px)}
-.xmas-ph{border-radius:clamp(20px,3vw,36px);overflow:hidden;aspect-ratio:4/5;background:var(--bg3)}
-.xmas-ph img{width:100%;height:100%;object-fit:cover;display:block}
-.xmas h2{margin:10px 0 14px}
-.xmas-list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:0}
-.xmas-list li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
-.xmas-list li b{font-weight:500}
-.xmas-list li span{font:500 14px var(--mono);color:var(--accent);white-space:nowrap}
-.xmas-note{font-size:13px;color:var(--mut);margin:0 0 20px}
-.xmas-cta{display:flex;flex-wrap:wrap;gap:10px}
-@media(max-width:760px){.xmas-in{grid-template-columns:minmax(0,1fr)}.xmas-ph{aspect-ratio:4/3}}
 </style>
 <noscript><style>.ph img{opacity:1!important;transform:none!important}.js .rv{opacity:1}
 /* Aquiles refinements */
@@ -814,7 +801,7 @@ a.maplink:hover{text-decoration-color:var(--accent)}
 .hero h1.hero-logo .logo-tyta span{font-weight:300;opacity:.85}
 .hero h1.hero-logo .l:nth-child(2){font-size:.48em;margin-top:.3em}
 .hero h1.hero-logo .l:nth-child(2) em{font:italic 400 1em/1.1 var(--serif);letter-spacing:-.01em}
-@media(max-width:600px){.hero h1.hero-logo{font-size:min(11.2vw,58px)}.hero h1.hero-logo .logo-tyta{letter-spacing:.04em;gap:.22em}.hero h1.hero-logo .l:nth-child(2){font-size:.6em}}
+@media(max-width:600px){.hero h1.hero-logo{font-size:min(9.8vw,56px)}.hero h1.hero-logo .logo-tyta{letter-spacing:.04em;gap:.22em}.hero h1.hero-logo .l:nth-child(2){font-size:.6em}}
 .sec h2 em,.vis h2 em{color:var(--green)}
 .kick{color:var(--accent)}
 @media(min-width:1021px){.hero-bg{width:min(60%,880px)}}
@@ -861,6 +848,21 @@ a.maplink:hover{text-decoration-color:var(--accent)}
 .wpc-code svg{display:block;width:100%;height:56px;fill:#0f172a}
 .wpc-num{font-size:20px;line-height:28px;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;letter-spacing:.25em;color:#0f172a;margin-top:6px;text-align:center}
 .seg{grid-template-columns:1fr}
+</style>
+<style id="tyta-navidad">/* Navidad destacada */
+#navidad.xmas{padding:clamp(56px,8vw,100px) 0 0}
+#navidad .xmas-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:center;background:var(--bg2);border:1px solid rgba(244,234,216,.08);border-radius:clamp(28px,4vw,48px);padding:clamp(18px,3vw,32px)}
+#navidad .xmas-ph{border-radius:clamp(20px,3vw,36px);overflow:hidden;aspect-ratio:4/5;background:var(--bg3)}
+#navidad .xmas-ph img{width:100%;height:100%;object-fit:cover;display:block}
+#navidad h2{margin:10px 0 14px}
+#navidad .xmas-list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:0}
+#navidad .xmas-list li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+#navidad .xmas-list li b{font-weight:500}
+#navidad .xmas-list li span{font:500 14px var(--mono);color:var(--accent);white-space:nowrap}
+#navidad .xmas-note{font-size:13px;color:var(--mut);margin:0 0 20px}
+#navidad .xmas-cta{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){#navidad .xmas-in{grid-template-columns:minmax(0,1fr)}#navidad .xmas-ph{aspect-ratio:4/3}}
+#navidad .xmas-ph{margin:0;width:100%}
 </style>
 </head>
 <body>
