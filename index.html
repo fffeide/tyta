@@ -39,7 +39,7 @@ html,body{background:#17110d}
 :root{
   --bg:#17110d;--bg2:#1f1610;--bg3:#2a1e15;
   --fg:#f4ead8;--mut:rgba(244,234,216,.78);--faint:rgba(244,234,216,.62);--line:rgba(244,234,216,.16);
-  --accent:#e9b4cf;--accent-hi:#d896ba;--ink:#1a0e08;--paper:#f7efe6;--green:#8fc2a0;--paper-ink:#1d140d;
+  --accent:#ec6fa3;--accent-hi:#de5590;--ink:#1a0e08;--paper:#f7efe6;--green:#5fb487;--paper-ink:#1d140d;
   --serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
   --ease:cubic-bezier(.22,1,.36,1);--soft:cubic-bezier(.4,0,.2,1);--wrap:1240px;--pad:clamp(20px,4.4vw,56px);
 }
@@ -795,8 +795,14 @@ a.maplink:hover{text-decoration-color:var(--accent)}
 .hero h1 em{font-size:1em;letter-spacing:-.02em}
 @media(max-width:600px){.hero h1{font-size:clamp(34px,10vw,52px)}}
 .hero h1 .l:nth-child(2) em{color:var(--accent)}
+.hero h1.hero-logo{font-size:clamp(44px,7.4vw,112px);line-height:1;letter-spacing:0}
+.hero h1.hero-logo .logo-tyta{display:inline-flex;align-items:baseline;font:400 1em/1 'Antonio',var(--sans);letter-spacing:.16em;gap:.34em;text-transform:uppercase;white-space:nowrap}
+.hero h1.hero-logo .logo-tyta span{font-weight:300;opacity:.85}
+.hero h1.hero-logo .l:nth-child(2){font-size:.36em;margin-top:.5em}
+.hero h1.hero-logo .l:nth-child(2) em{font:italic 400 1em/1.1 var(--serif);letter-spacing:-.01em}
+@media(max-width:600px){.hero h1.hero-logo{font-size:clamp(30px,10.4vw,52px)}.hero h1.hero-logo .l:nth-child(2){font-size:.5em}}
 .sec h2 em,.vis h2 em{color:var(--green)}
-.kick{color:var(--green)}
+.kick{color:var(--accent)}
 @media(min-width:1021px){.hero-bg{width:min(60%,880px)}}
 .hero-bg img,.hero-vid{object-position:50% 50%}
 #top3:empty{display:none}
@@ -804,24 +810,21 @@ a.maplink:hover{text-decoration-color:var(--accent)}
 #espacio .pick .ph img.ok{opacity:1}
 #espacio{padding-bottom:clamp(20px,3vw,40px)!important}
 /* Tarjeta Tyta: sección clara, como papel, con las esquinas bien redondeadas */
-.club{background:var(--paper);color:var(--paper-ink);border-radius:clamp(32px,5vw,64px);margin:clamp(40px,6vw,80px) clamp(10px,2vw,28px) 0;padding:clamp(48px,7vw,96px) 0!important}
-.club h2{color:var(--paper-ink)}
-.club h2 em{color:#4d7a60}
+.club{background:var(--bg3);color:var(--fg);border:1px solid rgba(244,234,216,.08);border-radius:clamp(32px,5vw,64px);margin:clamp(40px,6vw,80px) clamp(10px,2vw,28px) 0;padding:clamp(48px,7vw,96px) 0!important}
+.club h2{color:var(--fg)}
+.club h2 em{color:var(--green)}
 .club-in{display:grid;grid-template-columns:1fr minmax(0,380px);grid-template-areas:"txt card";gap:clamp(28px,6vw,80px);align-items:center}
 .club-in>.rv:first-child{grid-area:txt}.club-in>.card-stage{grid-area:card}
-.club-lede{color:rgba(21,48,31,.78);max-width:42ch;margin:16px 0 28px}
-.club .btn-accent{background:#5e8a70;color:#fff}
-.club .btn-accent:hover{background:#527c63}
-.club .btn.is-soon{cursor:default;opacity:.9}
-.club .btn.is-soon:hover{background:#5e8a70}
-.club .btn .soon{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-left:2px}
+.club-lede{color:rgba(244,234,216,.74);max-width:42ch;margin:16px 0 28px}
+.club .btn-accent{background:var(--accent);color:var(--ink)}
+.club .btn-accent:hover{background:var(--accent-hi)}
 @media(max-width:860px){.club-in{display:flex;flex-direction:column;align-items:stretch;gap:0}.club-in>.rv:first-child{display:contents}.club-in h2{order:0}.club-in>.card-stage{order:1;margin:8px 0 4px}.club-lede{order:2;margin-top:8px}#club-btn{order:3;align-self:flex-start}}
 /* Tarjeta: copia de WalletPassCard + LoyaltyCard del Hub de Tábora (Tailwind traducido), verde salvia de Tyta */
 .card-stage{perspective:1100px;display:grid;place-items:center;padding:18px 0}
 .card-tilt{--rx:0deg;--ry:0deg;--s:1;--px:50%;--py:50%;position:relative;width:min(100%,360px);transform:rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--s));transform-style:preserve-3d;will-change:transform;touch-action:manipulation;border-radius:24px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
 .card-shine{position:absolute;inset:0;border-radius:24px;pointer-events:none;background:radial-gradient(circle at var(--px) var(--py),rgba(255,255,255,.14),transparent 42%),linear-gradient(115deg,transparent 28%,rgba(255,255,255,.09) 41%,transparent 54%);mix-blend-mode:soft-light}
 @media(prefers-reduced-motion:reduce){.card-tilt{transform:none}}
-.wpc{width:100%;border-radius:24px;padding:20px;color:#fff;background:#5e8a70;border:1px solid rgba(255,255,255,.15);box-shadow:0 25px 50px -12px rgba(0,0,0,.25);display:flex;flex-direction:column;justify-content:space-between;user-select:none;-webkit-user-select:none;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wpc{width:100%;border-radius:24px;padding:20px;color:#fff;background:#2f6b4c;border:1px solid rgba(255,255,255,.15);box-shadow:0 25px 50px -12px rgba(0,0,0,.25);display:flex;flex-direction:column;justify-content:space-between;user-select:none;-webkit-user-select:none;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
 @media(min-width:640px){.wpc{padding:24px}}
 .wpc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}
 .wpc-biz{display:flex;align-items:center;gap:10px;min-width:0}
@@ -865,8 +868,7 @@ a.maplink:hover{text-decoration-color:var(--accent)}
     <video class="hero-vid" id="hero-vid" muted loop playsinline preload="metadata" poster="/fotos/portada-poster.webp" aria-hidden="true" tabindex="-1" width="720" height="1280"><source src="/fotos/portada.mp4" type="video/mp4"></video>
   </figure>
   <div class="wrap hero-in">
-    <div class="status fade" id="status" style="animation-delay:.05s"><span class="dot"></span><span id="statustxt">Martes a sábado · 08:00 a 21:00</span></div>
-    <h1 aria-label="Tyta Patisserie, by Su Fernández"><span class="l"><span>Tyta Patisserie,</span></span><span class="l"><span><em>by Su Fernández.</em></span></span></h1>
+    <h1 class="hero-logo" aria-label="Tyta Patisserie, by Su Fernández"><span class="l"><span class="logo-tyta">Tyta <span>Patisserie</span></span></span><span class="l"><span><em>by Su Fernández</em></span></span></h1>
     <p class="lede fade" style="animation-delay:.45s">Torta vasca, tartas, pavlovas y café para quedarte en la vereda o llevar. Armá tu pedido y pasalo a buscar.</p>
     <div class="hero-cta fade" style="animation-delay:.55s">
       <a class="btn btn-accent" href="#carta">Armá tu pedido <span class="arr"><svg class="ic" viewBox="0 0 24 24" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
@@ -952,12 +954,8 @@ a.maplink:hover{text-decoration-color:var(--accent)}
     </div>
     <div class="top3 interior-gallery rv">
       <article class="pick interior-photo"><figure class="ph mantel" data-ghost="T"><img src="/fotos/frente.webp" alt="Entrada de Tyta Patisserie, con el cartel by Su Fernández sobre la pared verde" width="1049" height="787" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>La entrada</h3><small>11 de Septiembre de 1888</small></div></div></article>
-      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="V"><img src="/fotos/tortas.webp" alt="Tortas y tartas en la vitrina refrigerada de Tyta" width="430" height="360" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>La vitrina</h3><small>Tortas y tartas del día</small></div></div></article>
-      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="C"><img src="/fotos/tarta.webp" alt="Tarta de chocolate con crema y frambuesas, servida en un plato" width="591" height="787" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>Tarta de chocolate</h3><small>Crema y frambuesas</small></div></div></article>
       <article class="pick interior-photo"><figure class="ph mantel" data-ghost="B"><img src="/fotos/barra.webp" alt="Barra de madera junto al ventanal, mirando a la calle arbolada" width="589" height="785" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>La barra</h3><small>Junto al ventanal</small></div></div></article>
-      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="E"><img src="/fotos/estantes.webp" alt="Estantes de madera con teteras de hierro, vistos desde la puerta" width="295" height="370" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>Los estantes</h3><small>Teteras y madera</small></div></div></article>
       <article class="pick interior-photo"><figure class="ph mantel" data-ghost="M"><img src="/fotos/vitrina.webp" alt="Mostrador verde de Tyta con campanas de vidrio y la vitrina" width="620" height="785" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>El mostrador</h3><small>Campanas de vidrio</small></div></div></article>
-      <article class="pick interior-photo"><figure class="ph mantel" data-ghost="P"><img src="/fotos/cartel.webp" alt="Cartel de Tyta Patisserie by Su Fernández sobre la pared verde" width="300" height="400" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>El cartel</h3><small>by Su Fernández</small></div></div></article>
       <article class="pick interior-photo"><figure class="ph mantel" data-ghost="Q"><img src="/fotos/portada.webp" alt="La esquina verde de Tyta con mesas en la vereda" width="953" height="1252" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></figure><div class="cap"><div><h3>La esquina</h3><small>Mesas en la vereda</small></div></div></article>
     </div>
   </div>
@@ -1021,7 +1019,7 @@ a.maplink:hover{text-decoration-color:var(--accent)}
 var CONFIG = {
   whatsapp: '5491130302451',
   // Enlace del cartel de Tábora de Tyta (https://app.tabora.ar/r/CODIGO). Vacío: el botón de la tarjeta lleva a tabora.ar.
-  taboraHub: '',
+  taboraHub: 'https://app.tabora.ar/u/TYTA',
   // Aviso de vista previa arriba de todo. Ponerlo en false cuando Tyta apruebe la web (y PREVIEW=false en worker/worker.js).
   preview: true,
   // Mesas: código del QR → número de mesa. Los códigos son aleatorios para que no se pueda adivinar
@@ -1068,7 +1066,7 @@ var TOP = [];
   var HOURS=[[9,21],[9,20],[8,21],[8,21],[8,21],[8,21],[8,21]];
   function baDay(){try{var w=new Intl.DateTimeFormat('en-US',{timeZone:'America/Argentina/Buenos_Aires',weekday:'short'}).format(new Date());return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(w)}catch(e){return new Date().getDay()}}
   function todayHours(){var d=baDay();return HOURS[d<0?0:d]}
-  (function(){var h=baHour();if(h===null)return;var d=baDay();if(d<0)return;var t=HOURS[d],open=(h>=t[0]&&h<t[1]),next=h<t[0]?t[0]:HOURS[(d+1)%7][0];var st=$('#status');$('#statustxt').textContent=open?'Abierto ahora · hasta las '+t[1]+':00':'Cerrado ahora · abre a las '+next+':00';st.classList.toggle('closed',!open);var hh=$('#hoy-horario');if(hh)hh.textContent='Hoy, '+t[0]+' a '+t[1]+' h'})();
+  (function(){var h=baHour();if(h===null)return;var d=baDay();if(d<0)return;var t=HOURS[d],open=(h>=t[0]&&h<t[1]),next=h<t[0]?t[0]:HOURS[(d+1)%7][0];var hh=$('#hoy-horario');if(hh)hh.textContent='Hoy, '+t[0]+' a '+t[1]+' h'})();
 
   /* ---------- nav ---------- */
   var nav=$('#nav');
@@ -1149,13 +1147,22 @@ var TOP = [];
   var DAYPARTS=[
     {key:'manana',title:'Mañana',subtitle:'Café y algo rico para arrancar',
      tab:'cafeteria',order:{cafeteria:['Café','Para acompañar','Salado y brunch','Jugos'],pasteleria:['Tortas y tartas','Macarons','Pavlovas','Cajas de Felicidad']},
-     highlights:[]},
+     highlights:[
+      {id:'tarta-chocolate',cap:'De la vitrina',name:'Tarta de chocolate',img:'/fotos/tarta.webp'},
+      {id:'torta-vasca',cap:'Junto a las tartas del día',name:'Torta vasca',img:'/fotos/tortas.webp'}
+     ]},
     {key:'tarde',title:'Tarde',subtitle:'Tortas, tartas y pavlovas para la merienda',
      tab:'pasteleria',order:{pasteleria:['Tortas y tartas','Pavlovas','Macarons','Cajas de Felicidad'],cafeteria:['Café','Para acompañar','Salado y brunch','Jugos']},
-     highlights:[]},
+     highlights:[
+      {id:'tarta-chocolate',cap:'De la vitrina',name:'Tarta de chocolate',img:'/fotos/tarta.webp'},
+      {id:'torta-vasca',cap:'Junto a las tartas del día',name:'Torta vasca',img:'/fotos/tortas.webp'}
+     ]},
     {key:'todo',title:'Toda la carta',subtitle:'Ahora estamos cerrados. Dejá tu encargo y lo pasás a buscar cuando abrimos',
      tab:'pasteleria',order:{pasteleria:['Tortas y tartas','Pavlovas','Cajas de Felicidad','Macarons'],cafeteria:['Café','Para acompañar','Salado y brunch','Jugos']},
-     highlights:[]}
+     highlights:[
+      {id:'tarta-chocolate',cap:'De la vitrina',name:'Tarta de chocolate',img:'/fotos/tarta.webp'},
+      {id:'torta-vasca',cap:'Junto a las tartas del día',name:'Torta vasca',img:'/fotos/tortas.webp'}
+     ]}
   ];
   function currentDaypart(){
     var h=baHour();
@@ -1825,18 +1832,18 @@ var TOP = [];
     document.title='Tyta · QR de mesas';
     document.body.innerHTML='<main class="qr-sheet"><header class="qr-tools"><div><h1>QR de mesas</h1><p>'+codes.length+' tarjetas de 97 × 138 mm, 4 por hoja A4. Al imprimir: “Gráficos de fondo” activado y escala 100%. Cada QR lleva un código propio (no el número de mesa).</p></div><button type="button" id="qr-print">Imprimir</button></header><section>'+cards+'</section></main>'+
       '<style>@page{size:A4;margin:6mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{margin:0;background:#2a1e15;color:#f4ead8;font-family:"DM Sans",Arial,sans-serif}'+
-      '.qr-tools{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:198mm;margin:18px auto;padding:14px 18px;border-radius:14px;background:#17110d;border:1px solid rgba(244,234,216,.12)}.qr-tools h1{font:500 22px Fraunces,Georgia,serif;margin:0}.qr-tools p{font-size:12.5px;margin:4px 0 0;opacity:.7;max-width:130mm}.qr-tools button{border:0;border-radius:99px;padding:11px 22px;background:#e9b4cf;color:#17110d;font:600 14px "DM Sans",Arial,sans-serif;cursor:pointer}'+
+      '.qr-tools{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:198mm;margin:18px auto;padding:14px 18px;border-radius:14px;background:#17110d;border:1px solid rgba(244,234,216,.12)}.qr-tools h1{font:500 22px Fraunces,Georgia,serif;margin:0}.qr-tools p{font-size:12.5px;margin:4px 0 0;opacity:.7;max-width:130mm}.qr-tools button{border:0;border-radius:99px;padding:11px 22px;background:#ec6fa3;color:#17110d;font:600 14px "DM Sans",Arial,sans-serif;cursor:pointer}'+
       '.qr-sheet section{display:grid;grid-template-columns:repeat(2,97mm);grid-auto-rows:138mm;gap:4mm;justify-content:center;width:198mm;margin:0 auto 30px}'+
       '.qr-card{position:relative;padding:9mm 9mm 7mm;border-radius:4mm;background:#17110d radial-gradient(120% 70% at 50% 0%,rgba(233,180,207,.16),transparent 60%);display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;break-inside:avoid;page-break-inside:avoid}'+
       '.qr-card::before{content:"";position:absolute;inset:2.6mm;border:.35mm solid rgba(233,180,207,.55);border-radius:2.6mm;pointer-events:none}'+
       
-      '.qr-card header small{display:block;font:500 7.5px "JetBrains Mono",monospace;letter-spacing:.34em;text-transform:uppercase;color:#e9b4cf}'+
+      '.qr-card header small{display:block;font:500 7.5px "JetBrains Mono",monospace;letter-spacing:.34em;text-transform:uppercase;color:#ec6fa3}'+
       '.qr-card header b{display:block;margin-top:2.5mm;font:500 40px/1 Fraunces,Georgia,serif;letter-spacing:-.035em}'+
-      '.qr-card header i{display:block;margin-top:1mm;font:italic 400 14px Fraunces,Georgia,serif;color:#e9b4cf}'+
+      '.qr-card header i{display:block;margin-top:1mm;font:italic 400 14px Fraunces,Georgia,serif;color:#ec6fa3}'+
       '.qr-box{margin-top:6mm;width:58mm;height:58mm;padding:4mm;border-radius:4mm;background:#fbf6ec;box-shadow:0 0 0 .35mm rgba(233,180,207,.6)}.qr-box img{display:block;width:100%;height:100%}'+
       '.qr-how{margin:5mm 0 0}.qr-how b{display:block;font:600 13px "DM Sans",Arial,sans-serif}.qr-how span{display:block;margin-top:1.2mm;font-size:9.5px;line-height:1.4;opacity:.7}'+
       '.qr-card footer{margin-top:auto;width:100%;display:flex;align-items:flex-end;justify-content:space-between;padding-top:3.5mm;border-top:.3mm solid rgba(233,180,207,.4)}'+
-      '.qr-table{text-align:left}.qr-table small{display:block;font:500 7.5px "JetBrains Mono",monospace;letter-spacing:.3em;text-transform:uppercase;color:#e9b4cf}.qr-table strong{display:block;font:400 40px/.95 Fraunces,Georgia,serif;letter-spacing:-.03em}'+
+      '.qr-table{text-align:left}.qr-table small{display:block;font:500 7.5px "JetBrains Mono",monospace;letter-spacing:.3em;text-transform:uppercase;color:#ec6fa3}.qr-table strong{display:block;font:400 40px/.95 Fraunces,Georgia,serif;letter-spacing:-.03em}'+
       '.qr-code{font:500 6.5px/1.6 "JetBrains Mono",monospace;letter-spacing:.1em;text-align:right;color:rgba(244,234,216,.45)}'+
       '@media print{html,body{background:#fff}.qr-tools{display:none}.qr-sheet section{margin:0 auto}}</style>';
     document.getElementById('qr-print').addEventListener('click',function(){window.print()});
