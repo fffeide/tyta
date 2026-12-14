@@ -41,7 +41,7 @@ async function newPage(b, opts = {}) {
   }
 
   // 1b) Orden de la carta según la hora
-  for (const [hhmm, tab, first] of [['08:30', 'Cafetería', 'Café'], ['13:00', 'Pastelería', 'Tortas y tartas'], ['17:00', 'Pastelería', 'Tortas y tartas'], ['21:30', 'Pastelería', 'Tortas y tartas']]) {
+  for (const [hhmm, tab, first] of [['08:30', 'Cafetería', 'Café'], ['13:00', 'Pastelería', 'Navidad'], ['17:00', 'Pastelería', 'Navidad'], ['21:30', 'Pastelería', 'Navidad']]) {
     const [h, m] = hhmm.split(':').map(Number);
     const q = await newPage(b, { time: Date.UTC(2026, 11, 5, h + 3, m) });
     await q.goto(base + '/'); await q.waitForTimeout(300);
