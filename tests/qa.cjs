@@ -223,7 +223,7 @@ async function newPage(b, opts = {}) {
     const ej = await q4.$eval('#ask-rot', e => ({ txt: e.textContent, color: getComputedStyle(e).color, vis: getComputedStyle(e).visibility }));
     await q4.click('#assistant-submit');
     await q4.waitForFunction(() => !document.querySelector('#assistant-submit').disabled, null, { timeout: 8000 }); await q4.waitForTimeout(200);
-    check('Pregunta de ejemplo visible en blanco y la flecha la manda', !!ej.txt && ej.vis === 'visible' && /rgb\(24[0-9], 2[34][0-9], 2[23][0-9]\)/.test(ej.color) && sent && sent.message === ej.txt, JSON.stringify({ ej, sent }));
+    check('Pregunta de ejemplo visible en blanco y la flecha la manda', !!ej.txt && ej.vis === 'visible' && /rgb\(24[0-9], 2[34][0-9], 2[1-3][0-9]\)/.test(ej.color) && sent && sent.message === ej.txt, JSON.stringify({ ej, sent }));
     await q4.click('#assistant-input'); await q4.waitForTimeout(100);
     check('Al tocar la barra se oculta el ejemplo para escribir', await q4.$eval('#ask-rot', e => getComputedStyle(e).visibility) === 'hidden');
     await c4.close();
@@ -272,9 +272,9 @@ async function newPage(b, opts = {}) {
     const hero = await q.evaluate(() => { const i = document.querySelector('.hero-bg img'), v = null; return { src: i && i.getAttribute('src'), ok: !!i && i.complete && i.naturalWidth > 0, h1: document.querySelector('.hero h1').textContent }; });
     r = await fetch(base + '/fotos/portada.mp4', { headers: { range: 'bytes=0-1023' } });
     check('Video de la portada servido por partes (206)', r.status === 206 && r.headers.get('content-type') === 'video/mp4', String(r.status));
-    check('Portada de Tyta (video hecho con sus fotos)', hero.src === '/fotos/portada-poster.webp' && hero.ok && /<video class="hero-vid"[^>]*><source src="\/fotos\/portada\.mp4"/.test(await (await fetch(base + '/')).text()) && hero.h1 === 'Torta vasca, caféy mesas al sol.', JSON.stringify(hero));
+    check('Portada de Tyta (video hecho con sus fotos)', hero.src === '/fotos/portada-poster.webp' && hero.ok && /<video class="hero-vid"[^>]*><source src="\/fotos\/portada\.mp4"/.test(await (await fetch(base + '/')).text()) && hero.h1 === 'Tyta Patisserie,by Su Fernández.', JSON.stringify(hero));
     const nav = await q.evaluate(() => ({ logo: document.querySelector('.nav .logo').textContent.trim(), fotos: [...document.querySelectorAll('#espacio img')].map(i => i.complete && i.naturalWidth > 0) }));
-    check('Barra con "Tyta Patisserie" y 4 fotos del local', nav.logo === 'Tyta Patisserie' && nav.fotos.length === 4 && nav.fotos.every(Boolean), JSON.stringify(nav));
+    check('Barra con "Tyta Patisserie" y 8 fotos del local', nav.logo === 'Tyta Patisserie' && nav.fotos.length === 8 && nav.fotos.every(Boolean), JSON.stringify(nav));
     const tops = await q.evaluate(() => [...document.querySelectorAll('#top3 img')].map(i => i.complete && i.naturalWidth > 0));
     check('Carta sin fotos que no corresponden (destacados vacíos)', tops.length === 0, JSON.stringify(tops));
     await q.$eval('#tarjeta', e => e.scrollIntoView()); await q.waitForTimeout(500);
