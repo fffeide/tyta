@@ -376,6 +376,12 @@ async function handle(request, env) {
   if (read && url.pathname === "/sitemap.xml") return out('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' + site + '/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>', { headers: { ...SECURITY_HEADERS, "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
   // Ícono para los navegadores que piden /favicon.ico directo.
   if (read && url.pathname === "/favicon.ico" && ASSET_MAP["/fotos/icono-32.png"]) url.pathname = "/fotos/icono-32.png";
+  // Fotos y video desde R2 (bucket tyta-media): si existe web/<nombre> se sirve esa copia liviana; si no, la embebida.
+  // Los originales sin comprimir quedan en originales/ del mismo bucket y no se sirven al público.
+  if (read && env.MEDIA && url.pathname.startsWith("/fotos/") && /^[a-z0-9-]+\.(webp|mp4|jpg|png|svg|avif)$/.test(url.pathname.slice(7))) {
+    const fromR2 = await mediaFromR2(env.MEDIA, url.pathname.slice(7), request).catch(() => null);
+    if (fromR2) return fromR2;
+  }
   const asset = read && ASSET_MAP[url.pathname];
   if (asset) {
     // Range (206): Safari en iPhone no reproduce un <video> si el servidor no responde por partes.
@@ -394,6 +400,22 @@ async function handle(request, env) {
   }
   if (read && (url.pathname === "/" || url.pathname === "/index.html")) return out(page, { headers: { ...(clarity ? HTML_HEADERS_CLARITY : HTML_HEADERS), "cache-control": "no-cache" } });
   return out(notFoundHtml, { status: 404, headers: { ...HTML_HEADERS, "cache-control": "no-store" } });
+}
+
+const MEDIA_TYPES = { webp: "image/webp", avif: "image/avif", mp4: "video/mp4", jpg: "image/jpeg", png: "image/png", svg: "image/svg+xml" };
+// Lee web/<nombre> de R2 respetando Range (Safari en iPhone pide el video por partes). Devuelve null si no está.
+async function mediaFromR2(bucket, name, request) {
+  const head = request.method === "HEAD";
+  const obj = head ? await bucket.head("web/" + name) : await bucket.get("web/" + name, { range: request.headers });
+  if (!obj) return null;
+  const headers = { ...SECURITY_HEADERS, "content-type": MEDIA_TYPES[name.split(".").pop()] || "application/octet-stream", "cache-control": "public, max-age=604800", "accept-ranges": "bytes", etag: obj.httpEtag };
+  const size = obj.size, r = obj.range;
+  if (!head && r && request.headers.has("range")) {
+    const start = "suffix" in r ? Math.max(0, size - r.suffix) : (r.offset || 0);
+    const end = "suffix" in r ? size - 1 : Math.min(size - 1, start + (r.length != null ? r.length : size - start) - 1);
+    return new Response(obj.body, { status: 206, headers: { ...headers, "content-range": "bytes " + start + "-" + end + "/" + size, "content-length": String(end - start + 1) } });
+  }
+  return new Response(head ? null : obj.body, { headers: { ...headers, "content-length": String(size) } });
 }
 
 export default {
