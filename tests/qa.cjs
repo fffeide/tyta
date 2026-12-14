@@ -273,6 +273,8 @@ async function newPage(b, opts = {}) {
     r = await fetch(base + '/fotos/portada.mp4', { headers: { range: 'bytes=0-1023' } });
     check('Video de la portada servido por partes (206)', r.status === 206 && r.headers.get('content-type') === 'video/mp4', String(r.status));
     check('Portada de Tyta (video hecho con sus fotos)', hero.src === '/fotos/portada-poster.webp' && hero.ok && /<video class="hero-vid"[^>]*><source src="\/fotos\/portada\.mp4"/.test(await (await fetch(base + '/')).text()) && hero.h1 === 'Tyta Patisserieby Su Fernández', JSON.stringify(hero));
+    const xmas = await q.evaluate(() => ({ items: document.querySelectorAll('#navidad .xmas-list li').length, img: document.querySelector('#navidad img')?.getAttribute('src'), nav: !!document.querySelector('.nav-links a[href="#navidad"]'), lede: document.querySelector('.hero .lede').textContent }));
+    check('Navidad destacada (5 productos, foto, en la barra) y descripción sin "Armá tu pedido"', xmas.items === 5 && xmas.img === '/fotos/mesa.webp' && xmas.nav && !/Armá tu pedido/.test(xmas.lede), JSON.stringify(xmas));
     const nav = await q.evaluate(() => ({ logo: document.querySelector('.nav .logo').textContent.trim(), fotos: [...document.querySelectorAll('#espacio img')].map(i => i.getAttribute('src')) }));
     nav.srcs = nav.fotos.slice();
     nav.fotos = await Promise.all(nav.fotos.map(async src => { const r = await fetch(base + src); return r.status === 200 && /^image\//.test(r.headers.get('content-type') || ''); }));
