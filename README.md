@@ -1,6 +1,6 @@
 # Tyta Patisserie · tyta.tabora.ar
 
-Web de Tyta Patisserie (by Su Fernández, 11 de Septiembre de 1888 2451, Núñez): carta, pedido para retirar por WhatsApp, asistente de texto con IA y la tarjeta de sellos de Tábora.
+Web de Tyta Patisserie (by Su Fernández, 11 de Septiembre de 1888 2451, Belgrano): carta, pedido para retirar por WhatsApp, asistente de texto con IA y la tarjeta de sellos de Tábora.
 
 Hecha por [Tábora](https://tabora.ar) **sobre la base del sitio de Aquiles** (`fffeide/aquiles`, mismo motor: un Cloudflare Worker con el HTML embebido). Lo que no dice acá funciona igual que en Aquiles: ver `docs/`.
 

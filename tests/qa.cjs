@@ -35,13 +35,13 @@ async function newPage(b, opts = {}) {
     const t = Date.UTC(2026, 11, day, h + 3, m); // BA -> UTC
     const p = await newPage(b, { time: t });
     await p.goto(base + '/'); await p.waitForTimeout(300);
-    const r = await p.evaluate(() => ({ label: document.querySelector('#moment-label b').textContent, groups: [...document.querySelectorAll('.menu-collection b')].map(x => x.textContent), status: document.querySelector('#statustxt').textContent }));
-    check('Franja ' + slot + ' → ' + want + ' / ' + wantStatus, r.label === want && r.status === wantStatus, r.label + ' | grupos: ' + r.groups.join(',') + ' | ' + r.status);
+    const r = await p.evaluate(() => ({ label: document.querySelector('#moment-label b').textContent, groups: [...document.querySelectorAll('.menu-collection b')].map(x => x.textContent), status: document.querySelector('#statustxt') ? 'sigue el cartel' : 'sin cartel' }));
+    check('Franja ' + slot + ' → ' + want + ' / ' + wantStatus, r.label === want && r.status === 'sin cartel', r.label + ' | grupos: ' + r.groups.join(',') + ' | ' + r.status);
     await p.context().close();
   }
 
   // 1b) Orden de la carta según la hora
-  for (const [hhmm, tab, first] of [['08:30', 'Cafetería', 'Café'], ['13:00', 'Pastelería', 'Tortas y tartas'], ['17:00', 'Pastelería', 'Tortas y tartas'], ['21:30', 'Pastelería', 'Tortas y tartas']]) {
+  for (const [hhmm, tab, first] of [['08:30', 'Cafetería', 'Café'], ['13:00', 'Pastelería', 'Navidad'], ['17:00', 'Pastelería', 'Navidad'], ['21:30', 'Pastelería', 'Navidad']]) {
     const [h, m] = hhmm.split(':').map(Number);
     const q = await newPage(b, { time: Date.UTC(2026, 11, 5, h + 3, m) });
     await q.goto(base + '/'); await q.waitForTimeout(300);
@@ -272,15 +272,18 @@ async function newPage(b, opts = {}) {
     const hero = await q.evaluate(() => { const i = document.querySelector('.hero-bg img'), v = null; return { src: i && i.getAttribute('src'), ok: !!i && i.complete && i.naturalWidth > 0, h1: document.querySelector('.hero h1').textContent }; });
     r = await fetch(base + '/fotos/portada.mp4', { headers: { range: 'bytes=0-1023' } });
     check('Video de la portada servido por partes (206)', r.status === 206 && r.headers.get('content-type') === 'video/mp4', String(r.status));
-    check('Portada de Tyta (video hecho con sus fotos)', hero.src === '/fotos/portada-poster.webp' && hero.ok && /<video class="hero-vid"[^>]*><source src="\/fotos\/portada\.mp4"/.test(await (await fetch(base + '/')).text()) && hero.h1 === 'Tyta Patisserie,by Su Fernández.', JSON.stringify(hero));
+    check('Portada de Tyta (video hecho con sus fotos)', hero.src === '/fotos/portada-poster.webp' && hero.ok && /<video class="hero-vid"[^>]*><source src="\/fotos\/portada\.mp4"/.test(await (await fetch(base + '/')).text()) && hero.h1 === 'Tyta Patisserieby Su Fernández', JSON.stringify(hero));
     const nav = await q.evaluate(() => ({ logo: document.querySelector('.nav .logo').textContent.trim(), fotos: [...document.querySelectorAll('#espacio img')].map(i => i.getAttribute('src')) }));
+    nav.srcs = nav.fotos.slice();
     nav.fotos = await Promise.all(nav.fotos.map(async src => { const r = await fetch(base + src); return r.status === 200 && /^image\//.test(r.headers.get('content-type') || ''); }));
-    check('Barra con "Tyta Patisserie" y 8 fotos del local', nav.logo === 'Tyta Patisserie' && nav.fotos.length === 8 && nav.fotos.every(Boolean), JSON.stringify(nav));
-    const tops = await q.evaluate(() => [...document.querySelectorAll('#top3 img')].map(i => i.complete && i.naturalWidth > 0));
-    check('Carta sin fotos que no corresponden (destacados vacíos)', tops.length === 0, JSON.stringify(tops));
+    check('Barra con "Tyta Patisserie" y 4 fotos del local (sin vitrina, tarta, estantes ni cartel)', nav.logo === 'Tyta Patisserie' && nav.fotos.length === 4 && !nav.srcs.some(f => /tortas|tarta|estantes|cartel/.test(f)) && nav.fotos.every(Boolean), JSON.stringify(nav));
+    await q.$eval('#top3', e => e.scrollIntoView()); await q.waitForTimeout(600);
+    const tops = await q.evaluate(() => [...document.querySelectorAll('#top3 img')].map(i => i.getAttribute('src')));
+    const topsOk = await Promise.all(tops.map(async src => { const r = await fetch(base + src); return r.status === 200; }));
+    check('Carta con 3 fotos de comida de su Instagram', tops.length === 3 && tops.every(t => /\/fotos\/(cafe|facturas|carrot|corona|pandulce|mesa)\.webp$/.test(t)) && topsOk.every(Boolean), JSON.stringify(tops));
     await q.$eval('#tarjeta', e => e.scrollIntoView()); await q.waitForTimeout(500);
     const club = await q.evaluate(() => ({ stamps: document.querySelectorAll('#pass-stamps span').length, on: document.querySelectorAll('#pass-stamps span.on').length, btn: document.querySelector('#club-btn').getAttribute('href'), soon: document.querySelector('#club-btn').textContent.trim(), kick: !!document.querySelector('#tarjeta .kick'), note: /Así se ve en el celular/.test(document.querySelector('#tarjeta').textContent), addr: [...document.querySelectorAll('.maplink, #espacio .cap small')].map(x => x.textContent).join(' | '), preview: !!document.querySelector('#preview-bar'), bars: document.querySelectorAll('#pass-barcode rect').length, steps: [...document.querySelectorAll('.club-steps li strong')].map(x => x.textContent) }));
-    check('Tarjeta Tyta: 10 sellos (7 marcados), sin pasos ni textos de más, botón al hub de Tyta (muy pronto) y dirección sin 2451', club.stamps === 10 && club.on === 7 && club.btn === null && /Sacá tu tarjeta/.test(club.soon) && /muy pronto/.test(club.soon) && !club.kick && !club.note && !/2451/.test(club.addr) && !club.preview && club.bars > 20 && club.steps.length === 0, JSON.stringify(club));
+    check('Tarjeta Tyta: 10 sellos (7 marcados), sin pasos ni textos de más, botón directo al hub de Tyta y dirección sin 2451', club.stamps === 10 && club.on === 7 && club.btn === 'https://app.tabora.ar/u/TYTA' && /Sacá tu tarjeta/.test(club.soon) && !/muy pronto/.test(club.soon) && !club.kick && !club.note && !/2451/.test(club.addr) && !club.preview && club.bars > 20 && club.steps.length === 0, JSON.stringify(club));
     await q.screenshot({ path: out + '/qa-tarjeta.png', clip: await (await q.$('#tarjeta')).boundingBox() });
     {
       const cm = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'no-preference' });

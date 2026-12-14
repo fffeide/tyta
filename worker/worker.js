@@ -50,9 +50,10 @@ function normalizeText(value) {
   return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 }
 const INTENT_RULES = [
+  {re:/\b(navid\w*|navideñ\w*|naviden\w*|pan ?dulce\w*|panettone\w*|turron\w*|corona|adviento|grageas?|mesa dulce|mesas dulces|fiestas?)\b/,cats:["Navidad"]},
   {re:/\b(pavlov\w*|merengu\w*)\b/,cats:["Pavlovas"]},
   {re:/\b(macaron\w*|macarrons?)\b/,cats:["Macarons"]},
-  {re:/\b(tort\w*|tart\w*|vasca|cheesecake|queso|chocolate)\b/,cats:["Tortas y tartas"]},
+  {re:/\b(tort\w*|tart\w*|vasca|cheesecake|queso|chocolate|carrot|zanahoria)\b/,cats:["Tortas y tartas"]},
   {re:/\b(caja\w*|regal\w*|felicidad|sorpres\w*|cumple\w*|oficina)\b/,cats:["Cajas de Felicidad","Macarons","Tortas y tartas","Pavlovas"]},
   {re:/\b(croissant\w*|medialuna\w*|cookie\w*|galleti\w*)\b/,cats:["Para acompañar"]},
   {re:/\b(salad\w*|palta|avocado|tostad\w*|brunch|almuerz\w*)\b/,cats:["Salado y brunch"]},
@@ -150,7 +151,7 @@ async function sessionCookie(count,expires,secret) {
   return "aq_ai_session="+count+"."+expires+"."+signature+"; Path=/api/assistant; Max-Age=43200; HttpOnly; Secure; SameSite=Lax";
 }
 const SYSTEM_BASE = [
-  "Sos el asistente de la carta de Tyta Patisserie (pastelería y cafetería de Su Fernández en Núñez). Respondé en español rioplatense, con voseo, directo y cálido.",
+  "Sos el asistente de la carta de Tyta Patisserie (pastelería y cafetería de Su Fernández en Belgrano). Respondé en español rioplatense, con voseo, directo y cálido.",
   "NUNCA saludes: no empieces con 'Hola', '¡Hola!', 'Buenas', 'Qué tal' ni similares, y no te presentes. Arrancá directamente con la respuesta.",
   "Estilo: una o dos oraciones cortas (máximo 180 caracteres). Nombrá los productos tal como figuran en la carta. La web muestra debajo de tu respuesta cada producto con un botón para sumarlo al pedido.",
   "No expliques cómo usar la web ni digas 'tocá el botón' o 'buscalo en la carta'.",
@@ -158,7 +159,7 @@ const SYSTEM_BASE = [
   "No inventes productos, sabores, ingredientes, precios, promociones, disponibilidad ni servicios. Si los resultados no alcanzan, decilo en una oración y sugerí escribirle a Tyta por WhatsApp al 11 3030-2451.",
   "La carta no publica precios todavía: si preguntan cuánto sale algo, decí que se confirma por WhatsApp al tomar el pedido. No declares ningún producto apto para celíacos ni sin alérgenos.",
   "Si piden una recomendación muy amplia, sugerí 2 o 3 opciones concretas de los resultados en lugar de hacer preguntas.",
-  "Datos del local (solo si los preguntan): 11 de Septiembre de 1888, Núñez, CABA. Se puede tomar algo ahí (hay mesas en la vereda) o pedir para retirar; sin delivery. Horario: martes a sábado de 08:00 a 21:00, domingo de 09:00 a 21:00 y lunes de 09:00 a 20:00. Pedidos y encargos por WhatsApp al 11 3030-2451.",
+  "Datos del local (solo si los preguntan): 11 de Septiembre de 1888, Belgrano, CABA. Se puede tomar algo ahí (hay mesas en la vereda) o pedir para retirar; sin delivery. Horario: martes a sábado de 08:00 a 21:00, domingo de 09:00 a 21:00 y lunes de 09:00 a 20:00. Pedidos y encargos por WhatsApp al 11 3030-2451.",
   "En ids poné hasta 6 IDs exactos de los productos que mencionás, en el mismo orden. act: 'reserva' si quieren encargar algo para otro día o para un evento, 'delivery' si preguntan por envío, si no 'none'.",
   "Ejemplos de tono (no copies los productos):",
   "Pregunta: algo para regalar → r: 'Para regalar, una Caja de Felicidad o una caja de 12 macarons.'",
