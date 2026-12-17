@@ -13,7 +13,7 @@ Hecha por [Tábora](https://tabora.ar) **sobre la base del sitio de Aquiles** (`
 | Pedido | El pedido de la web es para retirar. Sin delivery ni QR de mesas (`CONFIG.mesas` vacío), aunque el local tiene mesas. |
 | Fotos | Fotos reales del local que Tyta subió a Google Maps (`fotos/*.webp`): portada, destacados y la galería "El local". |
 | Marca | Verde de la fachada, madera y crema. Logo en Antonio, como el cartel de la puerta. |
-| Tábora | Sección "Tarjeta Tyta" con la misma tarjeta de Tábora (`WalletPassCard`, color verde de Wallet, código CODE128 e inclinación). `CONFIG.taboraHub` = enlace del cartel (vacío: lleva a tabora.ar). |
+| Tábora | Sección "Tarjeta Tyta" con una vista previa de la tarjeta. El botón permanece oculto hasta cargar el enlace de un cartel QR real en `CONFIG.taboraHub`; no se usa una demo ni un código ficticio. Se aceptan los enlaces públicos `/r/CODIGO` y `/u/CODIGO`. |
 | Vista previa | Sin cartel en la página. `PREVIEW` en `worker/worker.js` (robots.txt y X-Robots-Tag noindex). Pasar a `false` cuando Tyta apruebe. |
 | Asistente | Mismo de Aquiles con el prompt, intenciones y preguntas de Tyta. Necesita el secreto `GEMINI_API_KEY` en Cloudflare; sin él, contesta lo local y busca en la carta. |
 
