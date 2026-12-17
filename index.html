@@ -811,6 +811,7 @@ a.maplink:hover{text-decoration-color:var(--accent)}}
 #espacio .pick .ph img.ok{opacity:1}
 #espacio{padding-bottom:clamp(20px,3vw,40px)!important}
 /* Tarjeta Tyta: sección clara, como papel, con las esquinas bien redondeadas */
+#club-btn[hidden]{display:none!important}
 .club{background:var(--bg3);color:var(--fg);border:1px solid rgba(244,234,216,.08);border-radius:clamp(32px,5vw,64px);margin:clamp(40px,6vw,80px) clamp(10px,2vw,28px) 0;padding:clamp(48px,7vw,96px) 0!important}
 .club h2{color:var(--fg)}
 .club h2 em{color:var(--green)}
@@ -1003,7 +1004,7 @@ em,i{font-style:normal}
     <div class="rv">
       <h2>Tarjeta de sellos</h2>
       <p class="club-lede">La tarjeta de sellos de Tyta vive en tu celular. Juntás un sello por compra y, cuando la completás, te llevás un premio de la casa.</p>
-      <a class="btn btn-accent is-soon" id="club-btn" aria-disabled="true">Sacá tu tarjeta <span class="arr"><svg class="ic" viewBox="0 0 24 24" width="15" height="15"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      <a class="btn btn-accent is-soon" id="club-btn" aria-disabled="true" hidden>Sacá tu tarjeta <span class="arr"><svg class="ic" viewBox="0 0 24 24" width="15" height="15"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
     </div>
     <div class="card-stage rv">
       <div class="card-tilt" id="card-tilt">
@@ -1053,8 +1054,9 @@ em,i{font-style:normal}
 /* ================= CONFIGURACIÓN (lo único que hay que tocar) ================= */
 var CONFIG = {
   whatsapp: '5491130302451',
-  // Enlace del cartel de Tábora de Tyta (https://app.tabora.ar/r/CODIGO). Vacío: el botón de la tarjeta lleva a tabora.ar.
-  taboraHub: 'https://app.tabora.ar/u/TYTA',
+  // Se completa con el enlace del QR real que genera el panel de Tábora.
+  // Vacío: la tarjeta se muestra como vista previa, sin botón ni destino de demostración.
+  taboraHub: '',
   // Aviso de vista previa arriba de todo. Ponerlo en false cuando Tyta apruebe la web (y PREVIEW=false en worker/worker.js).
   preview: true,
   // Mesas: código del QR → número de mesa. Los códigos son aleatorios para que no se pueda adivinar
@@ -1915,8 +1917,16 @@ var TOP = [];
       window.addEventListener('pointermove',track,{passive:true});
     }
     var btn=$('#club-btn');
-    // Hub de Tyta en Tábora (https://app.tabora.ar/u/<código del cartel>). Mientras no exista, el botón queda como "muy pronto".
-    if(btn&&CONFIG.taboraHub&&/^https:\/\/app\.tabora\.ar\/u\/[A-Za-z0-9_-]+$/.test(CONFIG.taboraHub)){btn.href=CONFIG.taboraHub;btn.target='_blank';btn.rel='noopener';btn.classList.remove('is-soon');btn.removeAttribute('aria-disabled')}else if(btn){btn.querySelector('.arr').insertAdjacentHTML('beforebegin','<small class="soon">muy pronto</small>')}
+    // Solo se activa con el enlace público de un cartel real. Acepta /r/CODIGO (QR)
+    // y /u/CODIGO (enlace directo); nunca se usa una cuenta o demo de ejemplo.
+    if(btn){
+      var hub=String(CONFIG.taboraHub||'').trim();
+      if(/^https:\/\/app\.tabora\.ar\/(?:r|u)\/[A-Za-z0-9_-]+$/.test(hub)){
+        btn.href=hub;btn.target='_blank';btn.rel='noopener';btn.classList.remove('is-soon');btn.removeAttribute('aria-disabled');btn.hidden=false;
+      }else{
+        btn.hidden=true;btn.removeAttribute('href');btn.removeAttribute('target');btn.removeAttribute('rel');btn.setAttribute('aria-disabled','true');
+      }
+    }
   })();
 })();
 </script>
